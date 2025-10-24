@@ -6,13 +6,12 @@ A bridge between **Microsoft’s Platform for Situated Intelligence (PSI)** and 
 
 ## Overview
 
-This project integrates **PSI** with **Unity** to enable immersive, data-driven AR experiences.  
+This project integrates **Psi** with **Unity** to enable immersive, data-driven AR experiences.  
 It provides a framework for capturing, synchronizing, and streaming multimodal sensor data through **HoloLens 2**, allowing real-time interaction and visualization within Unity scenes.
 
 **Core Capabilities:**
 - Real-time multimodal data streaming via HoloLens 2  
-- Synchronized time-based data integration with PSI  
-- Live visualization and interaction in Unity AR environments  
-- Support for rapid prototyping of AI-driven experiences  
+- Synchronized time-based data integration with Microsoft Psi  
+- Live visualization and interaction in Unity AR environments
 
 ---
