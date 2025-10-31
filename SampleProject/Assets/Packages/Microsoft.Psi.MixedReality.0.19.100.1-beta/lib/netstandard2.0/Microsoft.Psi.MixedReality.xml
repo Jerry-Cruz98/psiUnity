@@ -1,0 +1,1744 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Microsoft.Psi.MixedReality</name>
+    </assembly>
+    <members>
+        <member name="T:Microsoft.Psi.MixedReality.CalibrationPointsMap">
+            <summary>
+            Represents a calibration mapping of points, along with sensor width and height. Includes XY values of points
+            on the camera unit plane, one for each image pixel (corresponding to the center of the pixel).
+            These points are laid out row-wise, X then Y, repeating.
+            For the image pixel each point corresponds to, (i,j), it was sampled at
+            the center of the pixel, at position: (i+0.5, j+0.5).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.CalibrationPointsMap.Width">
+            <summary>
+            Gets or sets the sensor image width.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.CalibrationPointsMap.Height">
+            <summary>
+            Gets or sets the sensor image height.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.CalibrationPointsMap.CameraUnitPlanePoints">
+            <summary>
+            Gets or sets the set of XY points on the camera unit plane, one for the center of each image pixel.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.HandJointIndex">
+            <summary>
+            Defines the enumeration of the hand joints as provided by mixed reality devices.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.Palm">
+            <summary>
+            The palm joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.Wrist">
+            <summary>
+            The wrist joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.ThumbMetacarpal">
+            <summary>
+            The thumb metacarpal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.ThumbProximal">
+            <summary>
+            The thumb proximal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.ThumbDistal">
+            <summary>
+            The thumb distal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.ThumbTip">
+            <summary>
+            The thumb tip joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.IndexMetacarpal">
+            <summary>
+            The index metacarpal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.IndexProximal">
+            <summary>
+            The index proximal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.IndexIntermediate">
+            <summary>
+            The index intermediate joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.IndexDistal">
+            <summary>
+            The index distal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.IndexTip">
+            <summary>
+            The index tip joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.MiddleMetacarpal">
+            <summary>
+            The middle metacarpal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.MiddleProximal">
+            <summary>
+            The middle proximal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.MiddleIntermediate">
+            <summary>
+            The middle intermediate joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.MiddleDistal">
+            <summary>
+            The middle distal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.MiddleTip">
+            <summary>
+            The middle tip joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.RingMetacarpal">
+            <summary>
+            The ring metacarpal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.RingProximal">
+            <summary>
+            The ring proximal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.RingIntermediate">
+            <summary>
+            The ring intermediate joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.RingDistal">
+            <summary>
+            The ring distal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.RingTip">
+            <summary>
+            The ring tip joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.PinkyMetacarpal">
+            <summary>
+            The pink metacarpal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.PinkyProximal">
+            <summary>
+            The pinky proximal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.PinkyIntermediate">
+            <summary>
+            The pinky intermediate joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.PinkyDistal">
+            <summary>
+            The pinky distal joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.PinkyTip">
+            <summary>
+            The pinky tip joint.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.HandJointIndex.MaxIndex">
+            <summary>
+            Maximum index value.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.Hand">
+            <summary>
+            Represents one of the user's hands, as produced by the OpenXR-based <see cref="T:Microsoft.Psi.MixedReality.OpenXR.HandsSensor"/> component.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.OpenXR.Hand.#ctor(System.Boolean,MathNet.Spatial.Euclidean.CoordinateSystem[],System.Boolean[],System.Boolean[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/> class.
+            </summary>
+            <param name="isActive">Value indicating whether or not the hand tracker was active for this hand result.</param>
+            <param name="joints">Finger joint poses (index by <see cref="T:Microsoft.Psi.MixedReality.HandJointIndex"/>).</param>
+            <param name="jointsValid">Values indicating whether or not the pose for each joint is valid.</param>
+            <param name="jointsTracked">Values indicating whether or not the pose for each joint was tracked. (If false, the pose was inferred).</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.Hand.Empty">
+            <summary>
+            Gets an empty HandXR instance.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.Hand.Bones">
+            <summary>
+            Gets the definition of bones connecting the hand joints.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.Hand.IsActive">
+            <summary>
+            Gets a value indicating whether or not the hand tracker was active for this hand result.
+            </summary>
+            <remarks>
+            If false, it indicates the hand tracker did not detect the hand input, and all joint poses are invalid.</remarks>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.Hand.Joints">
+            <summary>
+            Gets finger joint poses in \psi basis (indexed by <see cref="T:Microsoft.Psi.MixedReality.HandJointIndex"/>).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.Hand.JointsValid">
+            <summary>
+            Gets values indicating whether or not the pose for each joint is valid.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.Hand.JointsTracked">
+            <summary>
+            Gets values indicating whether or not the pose for each joint was tracked. (If false, the pose was inferred).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.Hand.Item(Microsoft.Psi.MixedReality.HandJointIndex)">
+            <summary>
+            Gets the joint in \psi basis specified by a <see cref="T:Microsoft.Psi.MixedReality.HandJointIndex"/>.
+            </summary>
+            <param name="handJointIndex">The joint index.</param>
+            <returns>The corresponding joint.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.HandsSensor">
+            <summary>
+            Source component that produces streams containing information about the tracked hands directly from OpenXR.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.OpenXR.HandsSensor.#ctor(Microsoft.Psi.Pipeline,System.TimeSpan,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.OpenXR.HandsSensor"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="interval">Interval for emitting hands (default is 45Hz).</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.HandsSensor.Out">
+            <inheritdoc/>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.HandsSensor.Left">
+            <summary>
+            Gets the stream of left hand information.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.OpenXR.HandsSensor.Right">
+            <summary>
+            Gets the stream of right hand information.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.OpenXR.HandsSensor.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.OpenXR.HandsSensor.GenerateNext(System.DateTime)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrHandEXT">
+            <summary>
+            Describes which hand the tracker is tracking.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrHandEXT.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrHandJointSetEXT">
+            <summary>
+            The set of hand joints to track.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrHandJointSetEXT.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrResult">
+            <summary>
+            Result codes.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrResult.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrStructureType">
+            <summary>
+            Values for type members of structs.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrStructureType.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActionType">
+            <summary>
+            Values for types of actions.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActionType.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrHandTrackerCreateInfoEXT">
+            <summary>
+            Information to create a hand joints handle.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrHandTrackerCreateInfoEXT.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActionSetCreateInfo">
+            <summary>
+            Information to create an action set.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActionSetCreateInfo.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActionCreateInfo">
+            <summary>
+            Information to create an action.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActionCreateInfo.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActionSuggestedBinding">
+            <summary>
+            Suggested binding for a single action.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActionSuggestedBinding.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrInteractionProfileSuggestedBinding">
+            <summary>
+            Suggested bindings for an interaction profile.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrInteractionProfileSuggestedBinding.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrSessionActionSetsAttachInfo">
+            <summary>
+            Information to attach action sets to a session.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrSessionActionSetsAttachInfo.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActionSpaceCreateInfo">
+            <summary>
+            Creation info for an action space.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActionSpaceCreateInfo.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActiveActionSet">
+            <summary>
+            Describes an active action set.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActiveActionSet.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActionsSyncInfo">
+            <summary>
+            Information to sync actions.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActionsSyncInfo.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActionStatePose">
+            <summary>
+            Pose action metadata.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActionStatePose.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrActionStateGetInfo">
+            <summary>
+            Information to get action state.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrActionStateGetInfo.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocation">
+            <summary>
+            Contains info about a space.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrSpaceLocation.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrEyeGazeSampleTimeEXT">
+            <summary>
+            Eye gaze sample time structure.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrEyeGazeSampleTimeEXT.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrHandJointsLocateInfoEXT">
+            <summary>
+            Describes the information to locate hand joints.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrHandJointsLocateInfoEXT.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrHandJointLocationsEXT">
+            <summary>
+            Returns the hand joint locations.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrHandJointLocationsEXT.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrHandJointLocationEXT">
+            <summary>
+            Describes the location and radius of a hand joint.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrHandJointLocationEXT.html.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrPosef">
+            <summary>
+            Location and orientation in a space.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrPosef.html
+            We use the StereoKit <see cref="T:StereoKit.Quat"/> and <see cref="T:StereoKit.Vec3"/> types for convenience
+            because they have the necessary structure already.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags">
+            <summary>
+            Space location flags.
+            </summary>
+            <remarks>
+            https://www.khronos.org/registry/OpenXR/specs/1.0/man/html/XrSpaceLocationFlags.html.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_ORIENTATION_VALID_BIT">
+            <summary>
+            <see cref="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_ORIENTATION_VALID_BIT"/> Indicates that the pose field's orientation field contains valid data.
+            For a space location tracking a device with its own inertial tracking, <see cref="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_ORIENTATION_TRACKED_BIT"/>
+            should remain set when this bit is set. Applications must not read the pose field's orientation if this flag is unset.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_POSITION_VALID_BIT">
+            <summary>
+            <see cref="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_POSITION_VALID_BIT"/> indicates that the pose field's position field contains valid data.
+            When a space location loses tracking, runtimes should continue to provide valid but untracked position values that are
+            inferred or last-known, so long as it's still meaningful for the application to use that position, clearing
+            <see cref="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_POSITION_TRACKED_BIT"/> until positional tracking is recovered.
+            Applications must not read the pose field's position if this flag is unset.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_ORIENTATION_TRACKED_BIT">
+            <summary>
+            <see cref="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_ORIENTATION_TRACKED_BIT"/> indicates that the pose field's orientation field represents
+            an actively tracked orientation. For a space location tracking a device with its own inertial tracking, this bit should
+            remain set when <see cref="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_ORIENTATION_VALID_BIT"/> is set. For a space location tracking an object
+            whose orientation is no longer known during tracking loss (e.g. an observed QR code), runtimes should continue to provide
+            valid but untracked orientation values, so long as it's still meaningful for the application to use that orientation.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_POSITION_TRACKED_BIT">
+            <summary>
+            <see cref="F:Microsoft.Psi.MixedReality.OpenXR.XrSpaceLocationFlags.XR_SPACE_LOCATION_POSITION_TRACKED_BIT"/> indicates that the pose field's position field represents an actively
+            tracked position. When a space location loses tracking, runtimes should continue to provide valid but untracked position
+            values that are inferred or last-known, e.g. based on neck model updates, inertial dead reckoning, or a last-known position,
+            so long as it's still meaningful for the application to use that position.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.OpenXR.Operators">
+            <summary>
+            Implements operators.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.OpenXR.Operators.InterpolateAt``1(Microsoft.Psi.IProducer{Microsoft.Psi.MixedReality.OpenXR.Hand},Microsoft.Psi.IProducer{``0},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.MixedReality.OpenXR.Hand},Microsoft.Psi.DeliveryPolicy{``0})">
+            <summary>
+            Interpolate a <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/> stream by aligning to another stream.
+            </summary>
+            <typeparam name="T">The data type on the stream to align with.</typeparam>
+            <param name="handStream">The <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/> stream to interpolate.</param>
+            <param name="alignStream">The <typeparamref name="T"/> stream to align with when interpolating.</param>
+            <param name="handStreamDeliveryPolicy">Optional delivery policy for the <paramref name="handStream"/>.</param>
+            <param name="alignStreamDeliveryPolicy">Optional delivery policy for the <paramref name="alignStream"/>.</param>
+            <returns>Joined stream as a tuple of <typeparamref name="T"/> and interpolated <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/>
+            at the cadence of <paramref name="alignStream"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.OpenXR.Operators.InterpolateAt``1(Microsoft.Psi.IProducer{System.ValueTuple{Microsoft.Psi.MixedReality.OpenXR.Hand,Microsoft.Psi.MixedReality.OpenXR.Hand}},Microsoft.Psi.IProducer{``0},Microsoft.Psi.DeliveryPolicy{System.ValueTuple{Microsoft.Psi.MixedReality.OpenXR.Hand,Microsoft.Psi.MixedReality.OpenXR.Hand}},Microsoft.Psi.DeliveryPolicy{``0})">
+            <summary>
+            Interpolate a <see cref="T:System.ValueTuple`2"/> stream by aligning to another stream.
+            </summary>
+            <typeparam name="T">The data type on the stream to align with.</typeparam>
+            <param name="handsStream">The <see cref="T:System.ValueTuple`2"/> stream to interpolate.</param>
+            <param name="alignStream">The <typeparamref name="T"/> stream to align with when interpolating.</param>
+            <param name="handsStreamDeliveryPolicy">Optional delivery policy for the <paramref name="handsStream"/>.</param>
+            <param name="alignStreamDeliveryPolicy">Optional delivery policy for the <paramref name="alignStream"/>.</param>
+            <returns>Joined stream as a tuple of <typeparamref name="T"/> and interpolated hands"/>
+            at the cadence of <paramref name="alignStream"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.OpenXR.Operators.InterpolateHands(Microsoft.Psi.MixedReality.OpenXR.Hand,Microsoft.Psi.MixedReality.OpenXR.Hand,System.Double)">
+            <summary>
+            Interpolates between two <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/> poses by interpolating the <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>
+            poses of each joint. Spherical linear interpolation (<see cref="M:System.Numerics.Quaternion.Slerp(System.Numerics.Quaternion,System.Numerics.Quaternion,System.Single)"/>)
+            is used for rotation, and linear interpolation is used for translation.
+            </summary>
+            <param name="hand1">The first <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/> pose.</param>
+            <param name="hand2">The second <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/> pose.</param>
+            <param name="amount">The amount to interpolate between the two hand poses.
+            A value between 0 and 1 will return an interpolation between the two values.
+            A value outside the 0-1 range will generate an extrapolated result.</param>
+            <returns>The interpolated <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/> pose.</returns>
+            <remarks>Returns null if either input hand is null.</remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.Operators">
+            <summary>
+            Implements operators.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.Operators.SelectManyImuSamples(Microsoft.Psi.IProducer{System.ValueTuple{MathNet.Spatial.Euclidean.Vector3D,System.DateTime}[]},Microsoft.Psi.DeliveryPolicy{System.ValueTuple{MathNet.Spatial.Euclidean.Vector3D,System.DateTime}[]},System.String)">
+            <summary>
+            Convert stream of frames of IMU samples to flattened stream of samples within.
+            </summary>
+            <param name="source">Stream of IMU frames.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>Stream of IMU samples.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.Operators.ConvertTimeFromOpenXr(Microsoft.Psi.Pipeline,System.Int64)">
+            <summary>
+            Converts a time from OpenXR into the equivalent \psi pipeline <see cref="T:System.DateTime"/>.
+            </summary>
+            <param name="pipeline">The pipeline to convert the given time for.</param>
+            <param name="openXrTime">The OpenXR time to convert.</param>
+            <returns>The OpenXR time as a <see cref="T:System.DateTime"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.Operators.ToPoint3D(System.Numerics.Vector3)">
+            <summary>
+            Convert a <see cref="T:System.Numerics.Vector3"/> to a <see cref="T:MathNet.Spatial.Euclidean.Point3D"/>, changing the basis from HoloLens to MathNet.
+            </summary>
+            <param name="vector3">The <see cref="T:System.Numerics.Vector3"/> to be converted.</param>
+            <returns><see cref="T:MathNet.Spatial.Euclidean.Point3D"/>.</returns>
+            <remarks>
+            The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.Operators.ToVector3D(System.Numerics.Vector3)">
+            <summary>
+            Convert a <see cref="T:System.Numerics.Vector3"/> to a <see cref="T:MathNet.Spatial.Euclidean.Vector3D"/>, changing the basis from HoloLens to MathNet.
+            </summary>
+            <param name="vector3">The <see cref="T:System.Numerics.Vector3"/> to be converted.</param>
+            <returns><see cref="T:MathNet.Spatial.Euclidean.Vector3D"/>.</returns>
+            <remarks>
+            The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.Operators.ToOpenXRHand(Microsoft.Psi.MixedReality.StereoKit.Hand)">
+            <summary>
+            Convert a <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Hand"/> to a <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/>.
+            </summary>
+            <param name="stereoKitHand">The <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Hand"/> to convert.</param>
+            <returns>The corresponding <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.Operators.RebaseToHoloLensSystemMatrix(MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Converts and rebases a MathNet <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> to a HoloLens <see cref="T:System.Numerics.Matrix4x4"/>.
+            </summary>
+            <param name="coordinateSystem">The MathNet basis <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.</param>
+            <returns>The HoloLens basis <see cref="T:System.Numerics.Matrix4x4"/>.</returns>
+            <remarks>The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.</remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.Operators.RebaseToMathNetCoordinateSystem(System.Numerics.Matrix4x4)">
+            <summary>
+            Converts and rebases a HoloLens <see cref="T:System.Numerics.Matrix4x4"/> to a MathNet <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.
+            </summary>
+            <param name="holoLensMatrix">The HoloLens basis <see cref="T:System.Numerics.Matrix4x4"/>.</param>
+            <returns>The MathNet basis <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.</returns>
+            <remarks>The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.</remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.SceneObjectCollection">
+            <summary>
+            Represents a scene understanding object collection.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.SceneObjectCollection.#ctor(Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject,Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject,Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject,Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject,Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject,Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject,Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject,Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.SceneObjectCollection"/> class.
+            </summary>
+            <param name="background">Background object.</param>
+            <param name="ceiling">Ceiling object.</param>
+            <param name="floor">Floor object.</param>
+            <param name="inferred">Inferred object.</param>
+            <param name="platform">Platform object.</param>
+            <param name="unknown">Unknown object.</param>
+            <param name="wall">Wall object.</param>
+            <param name="world">World object.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.SceneObjectCollection.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.SceneObjectCollection"/> class.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.Background">
+            <summary>
+            Gets or sets the background scene object.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.Ceiling">
+            <summary>
+            Gets or sets the background scene object.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.Floor">
+            <summary>
+            Gets or sets the background scene object.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.Inferred">
+            <summary>
+            Gets or sets the background scene object.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.Platform">
+            <summary>
+            Gets or sets the background scene object.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.Unknown">
+            <summary>
+            Gets or sets the background scene object.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.Wall">
+            <summary>
+            Gets or sets the background scene object.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.World">
+            <summary>
+            Gets or sets the background scene object.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject">
+            <summary>
+            Represents a scene object.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject.#ctor(System.Collections.Generic.List{Microsoft.Psi.Spatial.Euclidean.Mesh3D},System.Collections.Generic.List{Microsoft.Psi.Spatial.Euclidean.Mesh3D},System.Collections.Generic.List{Microsoft.Psi.Spatial.Euclidean.Rectangle3D},System.Collections.Generic.List{System.Nullable{Microsoft.Psi.Spatial.Euclidean.Rectangle3D}})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject"/> class.
+            </summary>
+            <param name="meshes">Meshes.</param>
+            <param name="colliderMeshes">Collider meshes.</param>
+            <param name="rectangles">Rectangles.</param>
+            <param name="placementRectangles">Centermost placement rectangles.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject.Empty">
+            <summary>
+            Gets empty singleton instance.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject.Meshes">
+            <summary>
+            Gets the meshes.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject.ColliderMeshes">
+            <summary>
+            Gets the collider meshes.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject.Rectangles">
+            <summary>
+            Gets the quad rectangles.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.SceneObjectCollection.SceneObject.PlacementRectangles">
+            <summary>
+            Gets the centermost placement rectangles.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.EyesSensor">
+            <summary>
+            Source component that surfaces eye tracking information on a stream.
+            </summary>
+            <remarks>Applications using this component must enable the Gaze Input capability in Package.appxmanifest.</remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.EyesSensor.#ctor(Microsoft.Psi.Pipeline,System.TimeSpan,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.EyesSensor"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="interval">Optional interval at which to poll eye tracking information (default 1/60th second).</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.EyesSensor.Out">
+            <summary>
+            Gets the stream of tracked eyes pose as a <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/>.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.EyesSensor.EyesTracked">
+            <summary>
+            Gets the stream of whether eyes are currently tracked.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.EyesSensor.Start(System.Action{System.DateTime})">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.EyesSensor.Stop(System.DateTime,System.Action)">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.EyesSensor.Step">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.Hand">
+            <summary>
+            Represents one of the user's hands, as produced by the StereoKit-based <see cref="T:Microsoft.Psi.MixedReality.StereoKit.HandsSensor"/> component.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Hand.#ctor(System.Boolean,System.Boolean,System.Boolean,MathNet.Spatial.Euclidean.CoordinateSystem[])">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Hand"/> class.
+            </summary>
+            <param name="isTracked">Whether hand is being tracked.</param>
+            <param name="isPinched">Whether fingers are pinched.</param>
+            <param name="isGripped">Whether fingers are gripped.</param>
+            <param name="joints">Finger joints (index by <see cref="T:Microsoft.Psi.MixedReality.HandJointIndex"/>).</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Hand.Empty">
+            <summary>
+            Gets an empty Hand instance.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Hand.Bones">
+            <summary>
+            Gets the definition of bones connecting the hand joints.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Hand.IsTracked">
+            <summary>
+            Gets a value indicating whether hand is being tracked.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Hand.IsPinched">
+            <summary>
+            Gets a value indicating whether fingers are pitched.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Hand.IsGripped">
+            <summary>
+            Gets a value indicating whether fingers are gripped.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Hand.Joints">
+            <summary>
+            Gets finger joints in \psi basis (indexed by <see cref="T:Microsoft.Psi.MixedReality.HandJointIndex"/>).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Hand.Item(Microsoft.Psi.MixedReality.HandJointIndex)">
+            <summary>
+            Gets the joint in \psi basis specified by a <see cref="T:Microsoft.Psi.MixedReality.HandJointIndex"/>.
+            </summary>
+            <param name="handJointIndex">The joint index.</param>
+            <returns>The corresponding joint.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.Handle">
+            <summary>
+            Component that represents a movable UI handle.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Handle.#ctor(Microsoft.Psi.Pipeline,MathNet.Spatial.Euclidean.CoordinateSystem,MathNet.Spatial.Euclidean.Vector3D,System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Handle"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="initialPose">Initial handle pose.</param>
+            <param name="bounds">Handle bounds.</param>
+            <param name="showHandle">Whether to show the handle.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Handle.Out">
+            <summary>
+            Gets the stream of the handle's pose.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Handle.Start(System.Action{System.DateTime})">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Handle.Stop(System.DateTime,System.Action)">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Handle.Render">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.HandsSensor">
+            <summary>
+            Source component that produces streams containing information about the tracked hands (via StereoKit).
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HandsSensor.#ctor(Microsoft.Psi.Pipeline,System.TimeSpan,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.HandsSensor"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="interval">Optional interval at which to poll hand information (default to frequency of StereoKit Stepper).</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.HandsSensor.Out">
+            <inheritdoc/>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.HandsSensor.Left">
+            <summary>
+            Gets the stream of left hand information.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.HandsSensor.Right">
+            <summary>
+            Gets the stream of right hand information.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HandsSensor.Start(System.Action{System.DateTime})">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HandsSensor.Stop(System.DateTime,System.Action)">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HandsSensor.Step">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.HeadSensor">
+            <summary>
+            Source component that produces a stream of head coordinates.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HeadSensor.#ctor(Microsoft.Psi.Pipeline,System.TimeSpan,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.HeadSensor"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="interval">Optional interval at which to poll head information (default 1/60th second).</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.HeadSensor.Out">
+            <summary>
+            Gets the stream of tracked head pose.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HeadSensor.Step">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HeadSensor.Start(System.Action{System.DateTime})">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HeadSensor.Stop(System.DateTime,System.Action)">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.Microphone">
+            <summary>
+            Component that captures audio from the microphone.
+            </summary>
+            <remarks>Currently only supports 1-channel WAVE_FORMAT_IEEE_FLOAT at 48kHz.</remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Microphone.#ctor(Microsoft.Psi.Pipeline,Microsoft.Psi.MixedReality.StereoKit.MicrophoneConfiguration,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Microphone"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="configuration">The configuration for the component.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Microphone.Out">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Microphone.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Microphone.Shutdown">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Microphone.Start(System.Action{System.DateTime})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Microphone.Stop(System.DateTime,System.Action)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Microphone.Step">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.MicrophoneConfiguration">
+            <summary>
+            The configuration for the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Microphone"/> component.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.MicrophoneConfiguration.SamplingInterval">
+            <summary>
+            Gets or sets the audio sampling interval.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.MicrophoneConfiguration.AudioFormat">
+            <summary>
+            Gets the audio format.
+            </summary>
+            <remarks>Currently only supports 1-channel WAVE_FORMAT_IEEE_FLOAT at 48kHz.</remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.Operators">
+            <summary>
+            Implements operators.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.ToCoordinateSystem(StereoKit.Matrix)">
+            <summary>
+            Converts a StereoKit <see cref="T:StereoKit.Matrix"/> to a <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>,
+            changing basis from HoloLens to MathNet.
+            </summary>
+            <param name="stereoKitMatrix">The <see cref="T:StereoKit.Matrix"/> to be converted.</param>
+            <returns>The <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.</returns>
+            <remarks>
+            The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.ToCoordinateSystem(StereoKit.Pose)">
+            <summary>
+            Converts a StereoKit <see cref="T:StereoKit.Pose"/> to a <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>,
+            changing basis from HoloLens to MathNet.
+            </summary>
+            <param name="pose">The StereoKit <see cref="T:StereoKit.Pose"/> to be converted.</param>
+            <returns>The <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.</returns>
+            <remarks>
+            The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.ToStereoKitMatrix(MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Converts a <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> to a StereoKit <see cref="T:StereoKit.Matrix"/>,
+            changing basis from MathNet to HoloLens.
+            </summary>
+            <param name="coordinateSystem">The <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> to be converted.</param>
+            <returns>The <see cref="T:StereoKit.Matrix"/>.</returns>
+            <remarks>
+            The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.ToStereoKitPose(MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Converts a <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> pose to a StereoKit <see cref="T:StereoKit.Pose"/>,
+            changing basis from MathNet to HoloLens.
+            </summary>
+            <param name="coordinateSystem">The <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> pose to be converted.</param>
+            <returns>The StereoKit <see cref="T:StereoKit.Pose"/>.</returns>
+            <remarks>
+            The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.ToVec3(MathNet.Spatial.Euclidean.Point3D)">
+            <summary>
+            Convert <see cref="T:MathNet.Spatial.Euclidean.Point3D"/> to StereoKit <see cref="T:StereoKit.Vec3"/>, changing the basis from MathNet to HoloLens.
+            </summary>
+            <param name="point3d"><see cref="T:MathNet.Spatial.Euclidean.Point3D"/> to be converted.</param>
+            <returns>The StereoKit <see cref="T:StereoKit.Vec3"/>.</returns>
+            <remarks>
+            The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.ToPoint3D(StereoKit.Vec3)">
+            <summary>
+            Convert StereoKit <see cref="T:StereoKit.Vec3"/> to <see cref="T:MathNet.Spatial.Euclidean.Point3D"/>, changing the basis from HoloLens to MathNet.
+            </summary>
+            <param name="vec3">The StereoKit <see cref="T:StereoKit.Vec3"/> to be converted.</param>
+            <returns><see cref="T:MathNet.Spatial.Euclidean.Point3D"/>.</returns>
+            <remarks>
+            The HoloLens basis assumes that Forward=-Z, Left=-X, and Up=Y.
+            The MathNet basis assumes that Forward=X, Left=Y, and Up=Z.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.ToStereoKitColor(System.Drawing.Color)">
+            <summary>
+            Converts a specified <see cref="T:System.Drawing.Color"/> to a StereoKit <see cref="T:StereoKit.Color"/>.
+            </summary>
+            <param name="color">The <see cref="T:System.Drawing.Color"/>.</param>
+            <returns>The corresponding StereoKit <see cref="T:StereoKit.Color"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.ToStereoKitColor32(System.Drawing.Color)">
+            <summary>
+            Converts a specified <see cref="T:System.Drawing.Color"/> to a StereoKit <see cref="T:StereoKit.Color32"/>.
+            </summary>
+            <param name="color">The <see cref="T:System.Drawing.Color"/>.</param>
+            <returns>The corresponding <see cref="T:StereoKit.Color32"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.GetCurrentTimeFromOpenXr(Microsoft.Psi.Pipeline)">
+            <summary>
+            Gets the current StereoKit frame time from OpenXR as a \psi pipeline <see cref="T:System.DateTime"/>.
+            </summary>
+            <param name="pipeline">The pipeline to get the current time for.</param>
+            <returns>The current frame time.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Operators.InterpolateHands(Microsoft.Psi.MixedReality.StereoKit.Hand,Microsoft.Psi.MixedReality.StereoKit.Hand,System.Double)">
+            <summary>
+            Interpolates between two <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Hand"/> poses by interpolating the <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>
+            poses of each joint. Spherical linear interpolation (<see cref="M:System.Numerics.Quaternion.Slerp(System.Numerics.Quaternion,System.Numerics.Quaternion,System.Single)"/>)
+            is used for rotation, and linear interpolation is used for translation.
+            </summary>
+            <param name="hand1">The first <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Hand"/> pose.</param>
+            <param name="hand2">The second <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Hand"/> pose.</param>
+            <param name="amount">The amount to interpolate between the two hand poses.
+            A value between 0 and 1 will return an interpolation between the two values.
+            A value outside the 0-1 range will generate an extrapolated result.</param>
+            <returns>The interpolated <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Hand"/> pose.</returns>
+            <remarks>Returns null if either input hand is null.</remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.PsiInput">
+            <summary>
+            Implements static properties for accessing inputs (head, eyes, and hands) with \psi conventions and types.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.PsiInput.Head">
+            <summary>
+            Gets the current head pose as a \psi coordinate system.
+            </summary>
+            <remarks>This input is also emitted on a stream by the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.HeadSensor"/> component.</remarks>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.PsiInput.Eyes">
+            <summary>
+            Gets the current pose of the eyes as a <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/> expressed in \psi coordinates.
+            </summary>
+            <remarks>This input is also emitted on a stream by the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.EyesSensor"/> component.</remarks>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.PsiInput.LeftHand">
+            <summary>
+            Gets the left hand with \psi coordinate systems for all joint poses.
+            </summary>
+            <remarks>This input is also emitted on a stream by the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.HandsSensor"/> component.</remarks>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.PsiInput.RightHand">
+            <summary>
+            Gets the right hand with \psi coordinate systems for all joint poses.
+            </summary>
+            <remarks>This input is also emitted on a stream by the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.HandsSensor"/> component.</remarks>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer">
+            <summary>
+            Component that visually renders a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer.#ctor(Microsoft.Psi.Pipeline,System.Drawing.Color,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="color">Box color.</param>
+            <param name="wireframe">Whether to render as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer.#ctor(Microsoft.Psi.Pipeline,Microsoft.Psi.Spatial.Euclidean.Box3D,System.Drawing.Color,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="box3D">Box to render.</param>
+            <param name="color">Box color.</param>
+            <param name="wireframe">Whether to render as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer.#ctor(Microsoft.Psi.Pipeline,System.Drawing.Color,System.Single,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="color">Box color.</param>
+            <param name="roundedEdgeRadius">Render with rounded edges, with given radius.</param>
+            <param name="wireframe">Whether to render as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer.#ctor(Microsoft.Psi.Pipeline,Microsoft.Psi.Spatial.Euclidean.Box3D,System.Drawing.Color,System.Single,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="box3D">Box to render.</param>
+            <param name="color">Box color.</param>
+            <param name="roundedEdgeRadius">Render with rounded edges, with given radius.</param>
+            <param name="wireframe">Whether to render as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Box3DRenderer.In">
+            <summary>
+            Gets the receiver for the box to render.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.EncodedImageRectangle3DRenderer">
+            <summary>
+            Component that visually renders an encoded image on a 3D rectangle.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.EncodedImageRectangle3DRenderer.#ctor(Microsoft.Psi.Pipeline,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.EncodedImageRectangle3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.EncodedImageRectangle3DRenderer.#ctor(Microsoft.Psi.Pipeline,Microsoft.Psi.Spatial.Euclidean.Rectangle3D,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.EncodedImageRectangle3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="rectangle3D">Rectangle to render.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.EncodedImageRectangle3DRenderer.Image">
+            <summary>
+            Gets the receiver for encoded images to map onto the rectangle surface.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.EncodedImageRectangle3DRenderer.Rectangle">
+            <summary>
+            Gets the receiver for the rectangle to draw the image on.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.HandsRenderer">
+            <summary>
+            Component that controls rendering of the hands in StereoKit.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HandsRenderer.#ctor(Microsoft.Psi.Pipeline,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.HandsRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="visible">Initial value indicating whether hands should be rendered (default true).</param>
+            <param name="solid">Initial value indicating whether hands participate in StereoKit physics (default false).</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.HandsRenderer.Visible">
+            <summary>
+            Gets the receiver of a value indicating whether hands should be rendered.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.HandsRenderer.Solid">
+            <summary>
+            Gets the receiver of a value indicating whether hands participate in the StereoKit physics system.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.HandsRenderer.Color">
+            <summary>
+            Gets the receiver of the color used to render the hands.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.HandsRenderer.ToString">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.Mesh3DRenderer">
+            <summary>
+            Component that visually renders a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Mesh3D"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Mesh3DRenderer.#ctor(Microsoft.Psi.Pipeline,System.Drawing.Color,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Mesh3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="color">Mesh color.</param>
+            <param name="wireframe">Whether to render as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Mesh3DRenderer.#ctor(Microsoft.Psi.Pipeline,Microsoft.Psi.Spatial.Euclidean.Mesh3D,System.Drawing.Color,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Mesh3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="mesh3D">Mesh to render.</param>
+            <param name="color">Mesh color.</param>
+            <param name="wireframe">Whether to render as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Mesh3DRenderer.In">
+            <summary>
+            Gets the receiver for the mesh.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer">
+            <summary>
+            Component that visually renders a single <see cref="T:StereoKit.Mesh"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer.#ctor(Microsoft.Psi.Pipeline,StereoKit.Mesh,MathNet.Spatial.Euclidean.CoordinateSystem,MathNet.Spatial.Euclidean.Vector3D,System.Drawing.Color,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="mesh">The mesh to render.</param>
+            <param name="pose">Geometry pose.</param>
+            <param name="scale">Geometry scale.</param>
+            <param name="color">Material color.</param>
+            <param name="wireframe">Whether to render mesh as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer.#ctor(Microsoft.Psi.Pipeline,StereoKit.Mesh,System.Drawing.Color,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="mesh">The mesh to render.</param>
+            <param name="color">Material color.</param>
+            <param name="wireframe">Whether to render mesh as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer.Color">
+            <summary>
+            Gets receiver for material color.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer.Wireframe">
+            <summary>
+            Gets receiver for wireframe indicator.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer.Mesh">
+            <summary>
+            Gets or sets the mesh to be rendered.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer.Material">
+            <summary>
+            Gets or sets the material used for rendering the mesh.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.MeshRenderer.CreateMeshFromEmbeddedResource(System.String)">
+            <summary>
+            Get a mesh from an embedded resource asset.
+            </summary>
+            <param name="name">Name of resource.</param>
+            <returns>StereoKit Mesh.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer">
+            <summary>
+            Component that visually renders a <see cref="T:StereoKit.Model"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.#ctor(Microsoft.Psi.Pipeline,StereoKit.Model,MathNet.Spatial.Euclidean.CoordinateSystem,MathNet.Spatial.Euclidean.Vector3D,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="model">The model to render.</param>
+            <param name="pose">Geometry pose.</param>
+            <param name="scale">Geometry scale.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.Pose">
+            <summary>
+            Gets receiver for geometry pose (in \psi basis).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.Scale">
+            <summary>
+            Gets receiver for geometry scale (in \psi basis).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.Visible">
+            <summary>
+            Gets receiver for visibility.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.Model">
+            <summary>
+            Gets or sets the model to be rendered.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.RenderTransform">
+            <summary>
+            Gets the overall render transform (scale * pose).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.ModelTransform">
+            <summary>
+            Gets or sets the transform for drawing the model (relative to the overall render transform).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.IsVisible">
+            <summary>
+            Gets a value indicating whether the renderer should be currently visibile or not.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.Render">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.ModelRenderer.ReceiveVisible(System.Boolean,Microsoft.Psi.Envelope)">
+            <summary>
+            Update visibility.
+            </summary>
+            <param name="visible">Desired visibility.</param>
+            <param name="envelope">Message envelope.</param>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.OpenXRHandRenderer">
+            <summary>
+            Component that visually renders a <see cref="T:Microsoft.Psi.MixedReality.OpenXR.Hand"/>.
+            </summary>
+            <remarks>
+            Many of the constants and computations below were adapted from StereoKit code, particularly
+            https://github.com/StereoKit/StereoKit/blob/8865d3a21d2d59a3ef16295d9fbc48cff33a0639/StereoKitC/hands/input_hand.cpp.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.OpenXRHandRenderer.#ctor(Microsoft.Psi.Pipeline,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.OpenXRHandRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.OpenXRHandRenderer.In">
+            <summary>
+            Gets the receiver for the hand to render.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.OpenXRHandRenderer.Render">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.Rectangle3DRenderer">
+            <summary>
+            Component that visually renders a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Rectangle3D"/>.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Rectangle3DRenderer.#ctor(Microsoft.Psi.Pipeline,System.Drawing.Color,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Rectangle3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="color">Rectangle color.</param>
+            <param name="wireframe">Whether to render as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.Rectangle3DRenderer.#ctor(Microsoft.Psi.Pipeline,Microsoft.Psi.Spatial.Euclidean.Rectangle3D,System.Drawing.Color,System.Boolean,System.Boolean,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.Rectangle3DRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="rectangle3D">Rectangle to render.</param>
+            <param name="color">Rectangle color.</param>
+            <param name="wireframe">Whether to render as wireframe only.</param>
+            <param name="visible">Visibility.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.Rectangle3DRenderer.In">
+            <summary>
+            Gets the receiver for the rectangle to render.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.StereoKitRenderer">
+            <summary>
+            Base class for StereoKit rendering components.
+            </summary>
+            <remarks>This class ensures that rendering of \psi objects occurs in the correct world frame.</remarks>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitRenderer.#ctor(Microsoft.Psi.Pipeline,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.StereoKitRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitRenderer.Step">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitRenderer.Render">
+            <summary>
+            All rendering/drawing that needs to happen on each frame.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.TextRenderer">
+            <summary>
+            Component that visually renders text.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.#ctor(Microsoft.Psi.Pipeline,Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.TextRenderer"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="configuration">Configuration to use.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.Visible">
+            <summary>
+            Gets receiver for visibility.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.Pose">
+            <summary>
+            Gets receiver for text pose (in \psi basis).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.Text">
+            <summary>
+            Gets the receiver for the text content.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.TextColor">
+            <summary>
+            Gets the receiver for the text color.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.BillboardFillColor">
+            <summary>
+            Gets the receiver for billboard fill color.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.BillboardBorderColor">
+            <summary>
+            Gets the receiver for billboard border color.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.BillboardSize">
+            <summary>
+            Gets the receiver for the billboard size (width and height).
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.TextRenderer.Render">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration">
+            <summary>
+            Represents the configuration for a <see cref="T:Microsoft.Psi.MixedReality.StereoKit.TextRenderer"/> component.
+            </summary>
+            <remarks>This configuration object is used when initializing a new renderer instance, but many of the parameters can
+            be subsequently changed based on streaming inputs to the component.</remarks>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.Text">
+            <summary>
+            Gets or sets the text to render.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.Pose">
+            <summary>
+            Gets or sets the pose of the text.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.TextColor">
+            <summary>
+            Gets or sets the color of the text.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.TextFont">
+            <summary>
+            Gets or sets the font to use for the text style.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.TextPosition">
+            <summary>
+            Gets or sets how the text's bounding rectangle should be positioned relative to the overall pose.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.TextAlign">
+            <summary>
+            Gets or sets how the text should be aligned within the text's bounding rectangle.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.DesiredTextSize">
+            <summary>
+            Gets or sets the desired size (width, height) to draw the text (in meters). If null, the size is auto computed.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.TextFit">
+            <summary>
+            Gets or sets how the text should behave when one of its size dimensions conflicts with the provided <see cref="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.DesiredTextSize"/> parameter.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.DrawBillboardFill">
+            <summary>
+            Gets or sets a value indicating whether to draw a billboard behind the text.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.TextOffsetFromBillboard">
+            <summary>
+            Gets or sets the depth offset from the billboard that text should be drawn (in meters).
+            </summary>
+            <remarks> When set high enough, alleviates weird aliasing effects of the text intersecting with the billboard fill (if drawn).
+            The farther away the user is, the more likely the text will render intersected with the billboard fill.
+            </remarks>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.BillboardSize">
+            <summary>
+            Gets or sets the size (width, height) to draw the billboard (in meters).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.BillboardFillColor">
+            <summary>
+            Gets or sets the fill color of the billboard.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.DrawBillboardBorder">
+            <summary>
+            Gets or sets a value indicating whether to draw a border around the billboard.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.BillboardBorderColor">
+            <summary>
+            Gets or sets the color of the billboard border.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.BillboardBorderThickness">
+            <summary>
+            Gets or sets the thickness of the billboard border (in meters).
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.TextRendererConfiguration.Visible">
+            <summary>
+            Gets or sets a value indicating whether or not the renderer should be visible.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.SpatialSound">
+            <summary>
+            Component that implements a spatial sound renderer.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.#ctor(Microsoft.Psi.Pipeline,MathNet.Spatial.Euclidean.Point3D,System.Double,System.Double,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.SpatialSound"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="initialPosition">Initial position of spatial sound.</param>
+            <param name="initialVolume">Intial audio volume (0-1, default 1).</param>
+            <param name="bufferSizeInSeconds">The amount of audio in seconds that can be buffered.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.In">
+            <summary>
+            Gets the receiver of audio.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.PositionInput">
+            <summary>
+            Gets receiver for spatial pose.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.VolumeInput">
+            <summary>
+            Gets receiver for audio volume.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.Out">
+            <summary>
+            Gets emitter for the played audio.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.Start(System.Action{System.DateTime})">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.Stop(System.DateTime,System.Action)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.Initialize">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.SpatialSound.Step">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.StereoKitComponent">
+            <summary>
+            Base abstract class for implementing StereoKit \psi components.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitComponent.#ctor(Microsoft.Psi.Pipeline,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.StereoKitComponent"/> class.
+            </summary>
+            <param name="pipeline">The pipeline to add the component to.</param>
+            <param name="name">An optional name for the component.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.StereoKitComponent.Enabled">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitComponent.Initialize">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitComponent.Step">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitComponent.Shutdown">
+            <inheritdoc />
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitComponent.ToString">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.StereoKit.StereoKitTransforms">
+            <summary>
+            Static StereoKit transforms which are applied in/out of StereoKit from \psi.
+            </summary>
+            <remarks>These transforms are used for converting \psi world coordinates to/from StereoKit coordinates when needed,
+            including on input from StereoKit -> \psi, and on output (rendering) \psi -> StereoKit.</remarks>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.StereoKitTransforms.WorldHierarchy">
+            <summary>
+            Gets the "world hierarchy" for rendering.
+            Push this matrix onto StereoKit's <see cref="T:StereoKit.Hierarchy"/> stack to render content coherently in the world.
+            </summary>
+            <remarks>
+            This matrix is pushed automatically by the <see cref="T:Microsoft.Psi.MixedReality.StereoKit.StereoKitRenderer"/> base class for new rendering components.
+            The value is null when the HoloLens loses localization.
+            </remarks>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.StereoKitTransforms.StereoKitToWorld">
+            <summary>
+            Gets the transform from StereoKit to the world.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.StereoKit.StereoKitTransforms.WorldToStereoKit">
+            <summary>
+            Gets the transform from the world to StereoKit.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.StereoKit.StereoKitTransforms.Initialize(System.Nullable{StereoKit.Pose})">
+            <summary>
+            Initialize the various StereoKit transforms according to a given world pose.
+            </summary>
+            <param name="worldPose">World pose to initialize the various StereoKit transforms with.
+            If null, then set all transforms to null.</param>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.TimeHelper">
+            <summary>
+            Provides helper methods for converting between OpenXR and platform times.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.TimeHelper.#cctor">
+            <summary>
+            Initializes static members of the <see cref="T:Microsoft.Psi.MixedReality.TimeHelper"/> class.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.TimeHelper.ConvertXrTimeToHnsTicks(System.Int64)">
+            <summary>
+            Converts an OpenXR time value (e.g., from Backend.OpenXR.Time) to 100 ns ticks based on the performance counter.
+            </summary>
+            <param name="openXrTime">The OpenXR time value.</param>
+            <returns>The equivalent time value in 100 ns ticks.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.TimeHelper.ConvertHnsTicksToXrTime(System.Int64)">
+            <summary>
+            Converts a time value expressed in 100 ns ticks to the equivalent OpenXR time based on the performance counter.
+            </summary>
+            <param name="hnsTicks">The time in 100 ns ticks.</param>
+            <returns>The equivalent OpenXR time.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.TimeHelper.GetCurrentTimeHnsTicks">
+            <summary>
+            Gets the current time from the QueryPerformanceCounter function and converts to 100 ns ticks.
+            </summary>
+            <returns>The current time expressed in 100 ns ticks.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.TimeHelper.ConvertXrTimeToWin32PerformanceCounter(System.Int64)">
+            <summary>
+            Converts an OpenXR time value (e.g., from Backend.OpenXR.Time) to a performance counter value as if generated by the QueryPerformanceCounter function.
+            </summary>
+            <param name="openXrTime">The OpenXR time value.</param>
+            <returns>The equivalent performance counter value.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.TimeHelper.ConvertWin32PerformanceCounterToXrTime(System.Int64)">
+            <summary>
+            Converts a performance counter value to an OpenXR time value.
+            </summary>
+            <param name="performanceCount">The performance counter value.</param>
+            <returns>The equivalent OpenXR time value.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.TimeHelper.NativeMethods">
+            <summary>
+            Provides native APIs used by the <see cref="T:Microsoft.Psi.MixedReality.TimeHelper"/> class.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.TimeHelper.NativeMethods.QueryPerformanceCounter(System.Int64@)">
+            <summary>
+            Retrieves the current value of the performance counter.
+            </summary>
+            <param name="performanceCount">A variable that receives the current performance-counter value, in counts.</param>
+            <returns>True if the function succeeds, false otherwise.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.TimeHelper.NativeMethods.QueryPerformanceFrequency(System.Int64@)">
+            <summary>
+            Retrieves the frequency of the performance counter.
+            </summary>
+            <param name="frequency">A variable that receives the current performance-counter frequency, in counts per second.</param>
+            <returns>True if the function succeeds, false otherwise.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.WinRT.Eyes">
+            <summary>
+            Represents the tracked pose of the user's eye gaze, as produced by the WinRT-based EyesSensor component.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.WinRT.Eyes.#ctor(System.Nullable{MathNet.Spatial.Euclidean.Ray3D},System.Boolean)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.WinRT.Eyes"/> class.
+            </summary>
+            <param name="gazeRay">The 3D ray representing the eye-gaze pose.</param>
+            <param name="calibrationValid">Value indicating whether or not the calibration was valid for this eye-gaze pose.</param>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.WinRT.Eyes.GazeRay">
+            <summary>
+            Gets the eye-gaze pose as a 3D ray.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.MixedReality.WinRT.Eyes.CalibrationValid">
+            <summary>
+            Gets a value indicating whether or not the calibration was valid for this eye-gaze pose.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.MixedReality.WinRT.Eyes.CustomSerializer">
+            <summary>
+            Provides custom read- backcompat serialization for <see cref="T:Microsoft.Psi.MixedReality.WinRT.Eyes"/> objects.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.WinRT.Eyes.CustomSerializer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.MixedReality.WinRT.Eyes.CustomSerializer"/> class.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.WinRT.Eyes.CustomSerializer.InitializeBackCompatSerializationHandlers(System.Int32,Microsoft.Psi.Serialization.KnownSerializers,Microsoft.Psi.Serialization.TypeSchema)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.MixedReality.WinRT.Eyes.CustomSerializer.BackCompatDeserialize(System.Int32,Microsoft.Psi.Common.BufferReader,Microsoft.Psi.MixedReality.WinRT.Eyes@,Microsoft.Psi.Serialization.SerializationContext)">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: bbd743fc379f0604b8d5fbe35700bdff
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _psiCaptureController: {instanceID: 0}
+  - _statusText: {instanceID: 0}
+  - _startButton: {instanceID: 0}
+  - _stopButton: {instanceID: 0}
+  - _exitButton: {instanceID: 0}
+  - _overlayController: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

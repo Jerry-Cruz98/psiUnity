@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Microsoft.Psi.MixedReality.UniversalWindows</id>
+    <version>0.19.100.1-beta</version>
+    <authors>Microsoft</authors>
+    <requireLicenseAcceptance>true</requireLicenseAcceptance>
+    <license type="file">LICENSE.txt</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <projectUrl>https://github.com/microsoft/psi/wiki</projectUrl>
+    <description>Provides UWP-specific data structures and components for processing inputs and rendering in mixed-reality using StereoKit.</description>
+    <copyright>© Microsoft Corporation. All rights reserved.</copyright>
+    <tags>Psi Microsoft</tags>
+    <repository type="git" url="https://github.com/microsoft/psi/" />
+    <dependencies>
+      <group targetFramework="UAP10.0.17763">
+        <dependency id="Microsoft.Psi.Audio" version="0.19.100.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Psi.Calibration" version="0.19.100.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Psi.Imaging" version="0.19.100.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Psi.MixedReality" version="0.19.100.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Psi.Runtime" version="0.19.100.1-beta" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Psi.Spatial.Euclidean" version="0.19.100.1-beta" exclude="Build,Analyzers" />
+        <dependency id="MathNet.Spatial.Signed" version="0.6.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Azure.SpatialAnchors.WinRT" version="2.12.0" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.MixedReality.SceneUnderstanding" version="0.5.2069" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.NETCore.UniversalWindowsPlatform" version="6.2.14" exclude="Build,Analyzers" />
+        <dependency id="StereoKit" version="0.3.6" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

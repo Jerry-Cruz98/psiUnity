@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Microsoft.MixedReality.SceneUnderstanding</id>
+    <version>0.5.2069</version>
+    <authors>Microsoft</authors>
+    <owners>Microsoft</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="file">LICENSE.txt</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <projectUrl>http://aka.ms/MR-SU</projectUrl>
+    <iconUrl>https://www.nuget.org/Content/Images/packageDefaultIcon-50x50.png</iconUrl>
+    <description>SDK for Scene Understanding on Windows Mixed Reality devices. Computes a description of the scene surrounding the user (walls, floors, surfaces, etc.), including quads, meshes, and content placement hints.</description>
+    <releaseNotes></releaseNotes>
+    <copyright>© Microsoft Corporation. All rights reserved.</copyright>
+    <language>en-US</language>
+    <tags>MixedReality SceneUnderstanding SpatialMapping</tags>
+    <dependencies>
+      <group>
+        <dependency id="Microsoft.VCRTForwarders.140" version="1.0.5" />
+      </group>
+      <group targetFramework="UAP0.0" />
+      <group targetFramework="native0.0" />
+    </dependencies>
+    <references>
+      <group targetFramework="UAP10.0.18362">
+        <reference file="Microsoft.MixedReality.SceneUnderstanding.DotNet.dll" />
+      </group>
+    </references>
+  </metadata>
+</package>

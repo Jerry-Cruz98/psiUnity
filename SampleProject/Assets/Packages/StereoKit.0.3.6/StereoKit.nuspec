@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>StereoKit</id>
+    <version>0.3.6</version>
+    <title>StereoKit</title>
+    <authors>Nick Klingensmith</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <icon>images\StereoKitLogo64.png</icon>
+    <projectUrl>https://github.com/maluoi/StereoKit</projectUrl>
+    <description>A lightweight low-dependency C# rendering library for MR / AR / VR / Desktop using OpenXR!</description>
+    <tags>OpenXR C# AR VR MR XR MixedReality HoloLens</tags>
+    <repository type="git" commit="f1061d048d24f9409e938eae75bba492c281a7bf" />
+    <dependencies>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="System.Numerics.Vectors" version="4.5.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

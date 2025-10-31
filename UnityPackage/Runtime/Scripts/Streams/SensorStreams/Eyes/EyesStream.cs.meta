@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: d8b6f0c7172da624e9ca529b83f8111b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - _eyeCalibrationChecker: {instanceID: 0}
+  - _gazeInteractor: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,3 @@
+# Don't ignore our custom Unity package files
+!/UnityPackage/*~/
+!/UnityPackage/*~/**

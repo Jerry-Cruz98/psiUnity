@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>MathNet.Spatial.Signed</id>
+    <version>0.6.0</version>
+    <title>Math.NET Spatial - Strong Name Edition</title>
+    <authors>Christoph Ruegg, Johan Larsson</authors>
+    <owners>Christoph Ruegg, Johan Larsson</owners>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <icon>icon.png</icon>
+    <projectUrl>https://spatial.mathdotnet.com/</projectUrl>
+    <description>Math.NET Spatial, providing methods and algorithms for geometry computations in science, engineering and every day use. Supports .Net Framework 4.6.1 or higher and .Net Standard 2.0 or higher on Windows, Linux and Mac. This package contains strong-named assemblies for legacy use cases (not recommended).</description>
+    <releaseNotes>BUG: Circle2D.FromPoints giving incorrect results for special points ~Jong Hyun Kim
+Number formatting consistent between .NET Core and Framework
+Update dependencies, built with .NET Core SDK 3.1.1</releaseNotes>
+    <copyright>Copyright Math.NET Project</copyright>
+    <tags>math geometry spatial</tags>
+    <repository type="git" url="https://github.com/mathnet/mathnet-spatial" />
+    <dependencies>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="MathNet.Numerics.Signed" version="4.9.1" exclude="Build,Analyzers" />
+        <dependency id="System.Diagnostics.Contracts" version="4.3.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="MathNet.Numerics.Signed" version="4.9.1" exclude="Build,Analyzers" />
+        <dependency id="System.Diagnostics.Contracts" version="4.3.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

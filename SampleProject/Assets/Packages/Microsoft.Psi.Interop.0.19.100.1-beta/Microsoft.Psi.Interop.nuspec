@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Microsoft.Psi.Interop</id>
+    <version>0.19.100.1-beta</version>
+    <authors>Microsoft</authors>
+    <requireLicenseAcceptance>true</requireLicenseAcceptance>
+    <license type="file">LICENSE.txt</license>
+    <licenseUrl>https://aka.ms/deprecateLicenseUrl</licenseUrl>
+    <projectUrl>https://github.com/microsoft/psi/wiki</projectUrl>
+    <description>Provides APIs and components for interoperation with other data formats.</description>
+    <copyright>© Microsoft Corporation. All rights reserved.</copyright>
+    <tags>Psi Microsoft</tags>
+    <repository type="git" url="https://github.com/microsoft/psi/" commit="300fecd9e88aab47bfa443ba21ae4f6a54729d9e" />
+    <dependencies>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Microsoft.Psi.Runtime" version="0.19.100.1-beta" exclude="Build,Analyzers" />
+        <dependency id="CsvHelper" version="15.0.0" exclude="Build,Analyzers" />
+        <dependency id="MessagePack" version="2.1.90" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.CSharp" version="4.7.0" exclude="Build,Analyzers" />
+        <dependency id="NetMQ" version="4.0.1.6" exclude="Build,Analyzers" />
+        <dependency id="Newtonsoft.Json" version="13.0.2" exclude="Build,Analyzers" />
+        <dependency id="System.Security.Cryptography.Pkcs" version="6.0.3" exclude="Build,Analyzers" />
+        <dependency id="System.ServiceModel.Primitives" version="4.10.3" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

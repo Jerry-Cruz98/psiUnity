@@ -1,0 +1,1932 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Microsoft.Psi.Spatial.Euclidean</name>
+    </assembly>
+    <members>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D">
+            <summary>
+            Represents an angular velocity, rotating around a particular axis from a starting rotation.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.OriginRotation">
+            <summary>
+            The starting rotation of origin.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.AxisDirection">
+            <summary>
+            The axis of the angular direction of motion for this velocity.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.Magnitude">
+            <summary>
+            Gets the magnitude (per-second speed) of the velocity.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.#ctor(MathNet.Numerics.LinearAlgebra.Matrix{System.Double},MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Units.Angle)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D"/> struct.
+            </summary>
+            <param name="originRotation">The starting rotation.</param>
+            <param name="axisDirection">The axis of the angular direction of motion.</param>
+            <param name="magnitude">The magnitude (per-second speed) of the velocity.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.#ctor(MathNet.Numerics.LinearAlgebra.Matrix{System.Double},MathNet.Numerics.LinearAlgebra.Matrix{System.Double},System.TimeSpan,System.Nullable{MathNet.Spatial.Units.Angle})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D"/> struct.
+            </summary>
+            <param name="originRotation">The starting rotation.</param>
+            <param name="destinationRotation">A destination rotation.</param>
+            <param name="time">The time it took to reach the destination rotation.</param>
+            <param name="angleEpsilon">An optional angle epsilon parameter used to determine when
+            the computed rotation matrix contains a zero-rotation (by default 0.01 degrees).</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.op_Equality(Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D,Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D)">
+            <summary>
+            Returns a value indicating whether the specified velocities are the same.
+            </summary>
+            <param name="left">The first velocity.</param>
+            <param name="right">The second velocity.</param>
+            <returns>True if the velocities are the same; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.op_Inequality(Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D,Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D)">
+            <summary>
+            Returns a value indicating whether the specified velocities are different.
+            </summary>
+            <param name="left">The first velocity.</param>
+            <param name="right">The second velocity.</param>
+            <returns>True if the velocities are different; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.Equals(Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.Equals(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.GetHashCode">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.ComputeDestination(System.TimeSpan)">
+            <summary>
+            Computes the destination rotation, if this velocity is followed for a given amount of time.
+            </summary>
+            <param name="time">The span of time to compute over.</param>
+            <returns>The destination rotation.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.CustomSerializer">
+            <summary>
+            Provides custom read- backcompat serialization for <see cref="T:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D"/> objects.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.CustomSerializer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.CustomSerializer"/> class.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.CustomSerializer.InitializeBackCompatSerializationHandlers(System.Int32,Microsoft.Psi.Serialization.KnownSerializers,Microsoft.Psi.Serialization.TypeSchema)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D.CustomSerializer.BackCompatDeserialize(System.Int32,Microsoft.Psi.Common.BufferReader,Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D@,Microsoft.Psi.Serialization.SerializationContext)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Bounds3D">
+            <summary>
+            Represents a 3-dimensional bounding box.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Bounds3D.Min">
+            <summary>
+            The offset of the first diagonal corner of the bounds.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Bounds3D.Max">
+            <summary>
+            The offset of the second diagonal corner of the bounds.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.#ctor(System.Double,System.Double,System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Bounds3D"/> struct.
+            </summary>
+            <param name="x1">The x-offset of the first diagonal corner of the bounds.</param>
+            <param name="x2">The x-offset of the second diagonal corner of the bounds.</param>
+            <param name="y1">The y-offset of the first diagonal corner of the bounds.</param>
+            <param name="y2">The y-offset of the second diagonal corner of the bounds.</param>
+            <param name="z1">The z-offset of the first diagonal corner of the bounds.</param>
+            <param name="z2">The z-offset of the second diagonal corner of the bounds.</param>
+            <remarks>
+            The 3d bounds are defined by two opposite corners whose offsets are specified relative to origin.
+            </remarks>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Bounds3D.SizeX">
+            <summary>
+            Gets the size of the bounds along the x-axis.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Bounds3D.SizeY">
+            <summary>
+            Gets the size of the bounds along the y-axis.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Bounds3D.SizeZ">
+            <summary>
+            Gets the size of the bounds along the z-axis.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Bounds3D.Center">
+            <summary>
+            Gets the geometric center of the bounds.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Bounds3D.Volume">
+            <summary>
+            Gets the volume of the bounds.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Bounds3D.IsDegenerate">
+            <summary>
+            Gets a value indicating whether the bounds are degenerate
+            (i.e. size zero in one or more dimensions).
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.op_Equality(Microsoft.Psi.Spatial.Euclidean.Bounds3D,Microsoft.Psi.Spatial.Euclidean.Bounds3D)">
+            <summary>
+            Returns a value indicating whether the specified bounds are the same.
+            </summary>
+            <param name="left">The first bounds.</param>
+            <param name="right">The second bounds.</param>
+            <returns>True if the bounds are the same; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.op_Inequality(Microsoft.Psi.Spatial.Euclidean.Bounds3D,Microsoft.Psi.Spatial.Euclidean.Bounds3D)">
+            <summary>
+            Returns a value indicating whether the specified bounds are different.
+            </summary>
+            <param name="left">The first bounds.</param>
+            <param name="right">The second bounds.</param>
+            <returns>True if bounds are different; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.GetCorners">
+            <summary>
+            Gets the corner points for the bounds.
+            </summary>
+            <returns>An enumeration of corner points for the bounds.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.ContainsPoint(MathNet.Spatial.Euclidean.Point3D,System.Double)">
+            <summary>
+            Determines whether the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Bounds3D"/> contains a point.
+            </summary>
+            <param name="point">The point to check.</param>
+            <returns>True if this <see cref="T:Microsoft.Psi.Spatial.Euclidean.Bounds3D"/> contains the point, otherwise false.</returns>
+            <param name="epsilon">An optional epsilon parameter to specify a numerical tolerance.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.Scale(System.Double)">
+            <summary>
+            Inflates the bounds by a specified scale factor.
+            </summary>
+            <param name="scaleFactor">The scale factor.</param>
+            <returns>The scaled bounds.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.Scale(System.Double,System.Double,System.Double)">
+            <summary>
+            Inflates the bounds by specified scale factors on different axes.
+            </summary>
+            <param name="scaleFactorX">The scale factor on the X axis.</param>
+            <param name="scaleFactorY">The scale factor on the Y axis.</param>
+            <param name="scaleFactorZ">The scale factor on the Z axis.</param>
+            <returns>The scaled bounds.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.Equals(Microsoft.Psi.Spatial.Euclidean.Bounds3D)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.Equals(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Bounds3D.GetHashCode">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Box3DFacet">
+            <summary>
+            An enumeration of the facets for a 3D box.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3DFacet.MinX">
+            <summary>
+            The facet that lies on the plane having the minimum value along the x-axis.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3DFacet.MaxX">
+            <summary>
+            The facet that lies on the plane having the maximum value along the x-axis.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3DFacet.MinY">
+            <summary>
+            The facet that lies on the plane having the minimum value along the y-axis.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3DFacet.MaxY">
+            <summary>
+            The facet that lies on the plane having the maximum value along the y-axis.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3DFacet.MinZ">
+            <summary>
+            The facet that lies on the plane having the minimum value along the z-axis.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3DFacet.MaxZ">
+            <summary>
+            The facet that lies on the plane having the maximum value along the z-axis.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Box3D">
+            <summary>
+            Represents a 3D rectangular box.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.AllCornerIndices">
+            <summary>
+            Gets the indices of all corners of a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.TopCornerIndices">
+            <summary>
+            Gets the indices of the top corners (max-Z) of a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.BottomCornerIndices">
+            <summary>
+            Gets the indices of the bottom corners (min-Z) of a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.AllEdgeIndices">
+            <summary>
+            Gets the indices for all edges of a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.TopEdgeIndices">
+            <summary>
+            Gets the indices for the top edges (max-Z plane) of a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.SideEdgeIndices">
+            <summary>
+            Gets the indices for the side edges (Z-axis aligned) of a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.BottomEdgeIndices">
+            <summary>
+            Gets the indices for the bottom edges (min-Z plane) of a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.pose">
+            <summary>
+            The private pose (used to determine if the Pose has been mutated and update the inversePose).
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Box3D.inversePose">
+            <summary>
+            The inverse pose (cached for efficiently resolving ContainsPoint queries).
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.#ctor(System.Double,System.Double,System.Double,System.Double,System.Double,System.Double,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> class.
+            </summary>
+            <param name="x1">The x-offset of the first diagonal corner of the box relative to its origin.</param>
+            <param name="x2">The x-offset of the second diagonal corner of the box relative to its origin.</param>
+            <param name="y1">The y-offset of the first diagonal corner of the box relative to its origin.</param>
+            <param name="y2">The y-offset of the second diagonal corner of the box relative to its origin.</param>
+            <param name="z1">The z-offset of the first diagonal corner of the box relative to its origin.</param>
+            <param name="z2">The z-offset of the second diagonal corner of the box relative to its origin.</param>
+            <param name="pose">An optional pose for the box (by default, at origin).</param>
+            <remarks>
+            The box is defined by two opposite corners whose offsets are specified relative to its origin.
+            The edges of the box are aligned to the x, y and z axes of its coordinate system.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.#ctor(Microsoft.Psi.Spatial.Euclidean.Bounds3D,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> class.
+            </summary>
+            <param name="bounds">The bounds for the box.</param>
+            <param name="pose">An optional pose for the box (by default, at origin).</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,System.Double,System.Double,System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> class.
+            </summary>
+            <param name="origin">The origin of the rectangle.</param>
+            <param name="xAxis">The x-axis of the rectangle.</param>
+            <param name="yAxis">The y-axis of the rectangle.</param>
+            <param name="zAxis">The z-axis of the rectangle.</param>
+            <param name="x1">The x-offset of the first diagonal corner of the box relative to its origin.</param>
+            <param name="x2">The x-offset of the second diagonal corner of the box relative to its origin.</param>
+            <param name="y1">The y-offset of the first diagonal corner of the box relative to its origin.</param>
+            <param name="y2">The y-offset of the second diagonal corner of the box relative to its origin.</param>
+            <param name="z1">The z-offset of the first diagonal corner of the box relative to its origin.</param>
+            <param name="z2">The z-offset of the second diagonal corner of the box relative to its origin.</param>
+            <remarks>
+            The box is defined by two opposite corners whose offsets are specified relative to its origin.
+            The edges of the box are aligned to the specified x, y and z axes.
+            </remarks>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.Pose">
+            <summary>
+            Gets the pose of the box.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.Bounds">
+            <summary>
+            Gets the bounds for the box.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.Origin">
+            <summary>
+            Gets the origin of the box.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.XAxis">
+            <summary>
+            Gets the x-axis of the box.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.YAxis">
+            <summary>
+            Gets the y-axis of the box.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.ZAxis">
+            <summary>
+            Gets the z-axis of the box.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.Center">
+            <summary>
+            Gets the geometric center of the box.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.LengthX">
+            <summary>
+            Gets the length of the box along its x-axis.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.LengthY">
+            <summary>
+            Gets the length of the box along its y-axis.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.LengthZ">
+            <summary>
+            Gets the length of the box along its z-axis.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.Volume">
+            <summary>
+            Gets the volume of the box.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Box3D.IsDegenerate">
+            <summary>
+            Gets a value indicating whether the box is degenerate
+            (i.e. one or more of its edges has zero length).
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.op_Equality(Microsoft.Psi.Spatial.Euclidean.Box3D,Microsoft.Psi.Spatial.Euclidean.Box3D)">
+            <summary>
+            Returns a value indicating whether the specified boxes are the same.
+            </summary>
+            <param name="left">The first box.</param>
+            <param name="right">The second box.</param>
+            <returns>True if the boxes are the same; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.op_Inequality(Microsoft.Psi.Spatial.Euclidean.Box3D,Microsoft.Psi.Spatial.Euclidean.Box3D)">
+            <summary>
+            Returns a value indicating whether the specified boxes are different.
+            </summary>
+            <param name="left">The first box.</param>
+            <param name="right">The second box.</param>
+            <returns>True if the boxes are different; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.GetCorners">
+            <summary>
+            Gets the corner points of the box.
+            </summary>
+            <returns>An enumeration containing the corner points for the box.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.ContainsPoint(MathNet.Spatial.Euclidean.Point3D,System.Double)">
+            <summary>
+            Determines whether the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> contains a point.
+            </summary>
+            <param name="point3D">The point to check.</param>
+            <param name="epsilon">An optional epsilon parameter to specify a numerical tolerance.</param>
+            <returns>True if this <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> contains the point, otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.IntersectionWith(MathNet.Spatial.Euclidean.Ray3D)">
+            <summary>
+            Computes the intersection point between a 3D ray and this box.
+            </summary>
+            <param name="ray3D">The 3D ray.</param>
+            <returns>The intersection point, if one exists.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.ClosestPointTo(MathNet.Spatial.Euclidean.Point3D)">
+            <summary>
+            Computes the closest point on the box to a specified 3D point.
+            </summary>
+            <param name="point3D">The 3D point to compute the closest point to.</param>
+            <returns>The closest point.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.Equals(Microsoft.Psi.Spatial.Euclidean.Box3D)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.Equals(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.GetHashCode">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.GetFacets">
+            <summary>
+            Returns the facets for the box.
+            </summary>
+            <returns>An enumeration containing the facets for the box.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.GetFacet(Microsoft.Psi.Spatial.Euclidean.Box3DFacet)">
+            <summary>
+            Returns a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Rectangle3D"/> representing the specified facet of this <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.
+            </summary>
+            <param name="facet">The requested facet.</param>
+            <returns>The <see cref="T:Microsoft.Psi.Spatial.Euclidean.Rectangle3D"/> representing the requested facet.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.TransformBy(MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Transforms the box by a coordinate system.
+            </summary>
+            <param name="coordinateSystem">The coordinate system to transform the box by.</param>
+            <returns>The transformed box.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.ToCenteredBox3D">
+            <summary>
+            Convert <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> to canonical form with origin in the center.
+            </summary>
+            <returns><see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> in with origin in the center.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.Scale(System.Double)">
+            <summary>
+            Inflates the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> by a specified scale factor.
+            </summary>
+            <param name="scaleFactor">The scale factor.</param>
+            <returns>The inflated <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Box3D.Scale(System.Double,System.Double,System.Double)">
+            <summary>
+            Inflates the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/> by specified scale factors on different axes.
+            </summary>
+            <param name="scaleFactorX">The scale factor on the X axis.</param>
+            <param name="scaleFactorY">The scale factor on the Y axis.</param>
+            <param name="scaleFactorZ">The scale factor on the Z axis.</param>
+            <returns>The inflated <see cref="T:Microsoft.Psi.Spatial.Euclidean.Box3D"/>.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.CameraView`1">
+            <summary>
+            Represents a camera view of an object.
+            </summary>
+            <typeparam name="T">Type of view.</typeparam>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.CameraView`1.cameraPose">
+            <summary>
+            The private pose (used to determine if the Pose has been mutated and update the inversePose).
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.CameraView`1.inverseCameraPose">
+            <summary>
+            The inverse pose (cached for efficiently resolving GetPixelPosition queries).
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CameraView`1.#ctor(`0,Microsoft.Psi.Calibration.ICameraIntrinsics,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.CameraView`1"/> class.
+            </summary>
+            <param name="viewedObject">The viewed object.</param>
+            <param name="cameraIntrinsics">The camera intrinsics.</param>
+            <param name="cameraPose">The camera pose.</param>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.CameraView`1.ViewedObject">
+            <summary>
+            Gets the viewed object.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.CameraView`1.CameraIntrinsics">
+            <summary>
+            Gets the camera intrinsics.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.CameraView`1.CameraPose">
+            <summary>
+            Gets the camera pose.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CameraView`1.GetPixelPosition(MathNet.Spatial.Euclidean.Point3D,System.Boolean,System.Boolean)">
+            <summary>
+            Gets the corresponding pixel position for a point in 3D space.
+            </summary>
+            <param name="point3D">Point in 3D space, assuming MathNet basis (Forward=X, Left=Y, Up=Z), and the coordinate system of the camera.</param>
+            <param name="distort">Indicates whether to apply distortion.</param>
+            <param name="nullIfOutsideFieldOfView">Optional flag indicating whether to return null if point is outside the field of view (default true).</param>
+            <returns>Point containing the pixel position.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CameraView`1.CreateProducer``2(System.Func{``0,Microsoft.Psi.Calibration.ICameraIntrinsics,MathNet.Spatial.Euclidean.CoordinateSystem,``1},Microsoft.Psi.IProducer{``0},Microsoft.Psi.IProducer{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.IProducer{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.Interpolator{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.Interpolator{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{``0},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.DeliveryPolicy{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{System.ValueTuple{``0,Microsoft.Psi.Calibration.ICameraIntrinsics}})">
+            <summary>
+            Creates a stream of views from a stream of objects, a stream of camera intrinsics, and a stream of poses.
+            </summary>
+            <typeparam name="TViewedObject">Type of viewed object.</typeparam>
+            <typeparam name="TCameraView">Type of camera view.</typeparam>
+            <param name="ctor">Camera view constructor.</param>
+            <param name="viewedObject">A stream of viewed objects.</param>
+            <param name="cameraIntrinsics">A stream of camera intrinsics.</param>
+            <param name="cameraPose">A stream of camera poses.</param>
+            <param name="cameraIntrinsicsInterpolator">The interpolator for the camera intrinsics stream.</param>
+            <param name="cameraPoseInterpolator">The interpolator for the camera pose stream.</param>
+            <param name="viewedObjectDeliveryPolicy">An optional delivery policy for the viewed object stream.</param>
+            <param name="cameraIntrinsicsDeliveryPolicy">An optional delivery policy for the camera intrinsics stream.</param>
+            <param name="cameraPoseDeliveryPolicy">An optional delivery policy for the camera pose stream.</param>
+            <param name="viewedObjectAndCameraIntrinsicsDeliveryPolicy">An optional delivery policy for the tuple of viewed object and camera intrinsics stream.</param>
+            <returns>Created camera view stream.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.DepthImageCameraView">
+            <summary>
+            Represents a camera view of an depth image.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.DepthImageCameraView.#ctor(Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage},Microsoft.Psi.Calibration.ICameraIntrinsics,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.DepthImageCameraView"/> class.
+            </summary>
+            <param name="depthImage">The depth image.</param>
+            <param name="cameraIntrinsics">The camera intrinsics.</param>
+            <param name="cameraPose">The camera pose.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.DepthImageCameraView.CreateProducer(Microsoft.Psi.IProducer{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage}},Microsoft.Psi.IProducer{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.IProducer{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.Interpolator{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.Interpolator{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage}},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.DeliveryPolicy{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{System.ValueTuple{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage},Microsoft.Psi.Calibration.ICameraIntrinsics}})">
+            <summary>
+            Creates an <see cref="T:Microsoft.Psi.Spatial.Euclidean.DepthImageCameraView"/> stream from a stream of depth images, a stream of camera intrinsics, and a stream of poses.
+            </summary>
+            <param name="depthImage">The stream of depth images.</param>
+            <param name="cameraIntrinsics">A stream of camera intrinsics.</param>
+            <param name="cameraPose">A stream of camera poses.</param>
+            <param name="cameraIntrinsicsInterpolator">The interpolator for the camera intrinsics stream.</param>
+            <param name="cameraPoseInterpolator">The interpolator for the camera pose stream.</param>
+            <param name="depthImageDeliveryPolicy">An optional delivery policy for the image stream.</param>
+            <param name="cameraIntrinsicsDeliveryPolicy">An optional delivery policy for the camera intrinsics stream.</param>
+            <param name="cameraPoseDeliveryPolicy">An optional delivery policy for the camera pose stream.</param>
+            <param name="depthImageAndCameraIntrinsicsDeliveryPolicy">An optional delivery policy for the tuple of image and camera intrinsics stream.</param>
+            <returns>Created <see cref="T:Microsoft.Psi.Spatial.Euclidean.DepthImageCameraView"/> stream.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageCameraView">
+            <summary>
+            Represents a camera view of an encoded depth image.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageCameraView.#ctor(Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedDepthImage},Microsoft.Psi.Calibration.ICameraIntrinsics,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageCameraView"/> class.
+            </summary>
+            <param name="encodedDepthImage">The viewed encoded depth image.</param>
+            <param name="cameraIntrinsics">The camera intrinsics.</param>
+            <param name="cameraPose">The camera pose.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageCameraView.CreateProducer(Microsoft.Psi.IProducer{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedDepthImage}},Microsoft.Psi.IProducer{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.IProducer{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.Interpolator{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.Interpolator{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedDepthImage}},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.DeliveryPolicy{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{System.ValueTuple{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedDepthImage},Microsoft.Psi.Calibration.ICameraIntrinsics}})">
+            <summary>
+            Creates an <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageCameraView"/> stream from a stream of encoded depth images, a stream of camera intrinsics, and a stream of poses.
+            </summary>
+            <param name="encodedDepthImage">The stream of encoded images.</param>
+            <param name="cameraIntrinsics">A stream of camera intrinsics.</param>
+            <param name="cameraPose">A stream of camera poses.</param>
+            <param name="cameraIntrinsicsInterpolator">The interpolator for the camera intrinsics stream.</param>
+            <param name="cameraPoseInterpolator">The interpolator for the camera pose stream.</param>
+            <param name="encodedDepthImageDeliveryPolicy">An optional delivery policy for the encoded image stream.</param>
+            <param name="cameraIntrinsicsDeliveryPolicy">An optional delivery policy for the camera intrinsics stream.</param>
+            <param name="cameraPoseDeliveryPolicy">An optional delivery policy for the camera pose stream.</param>
+            <param name="encodedDepthImageAndCameraIntrinsicsDeliveryPolicy">An optional delivery policy for the tuple of encoded image and camera intrinsics stream.</param>
+            <returns>Created <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageCameraView"/> stream.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.EncodedImageCameraView">
+            <summary>
+            Represents a camera view of an encoded image.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedImageCameraView.#ctor(Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedImage},Microsoft.Psi.Calibration.ICameraIntrinsics,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedImageCameraView"/> class.
+            </summary>
+            <param name="encodedImage">The encoded image.</param>
+            <param name="cameraIntrinsics">The camera intrinsics.</param>
+            <param name="cameraPose">The camera pose.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedImageCameraView.CreateProducer(Microsoft.Psi.IProducer{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedImage}},Microsoft.Psi.IProducer{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.IProducer{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.Interpolator{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.Interpolator{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedImage}},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.DeliveryPolicy{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{System.ValueTuple{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedImage},Microsoft.Psi.Calibration.ICameraIntrinsics}})">
+            <summary>
+            Creates an <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedImageCameraView"/> stream from a stream of encoded images, a stream of camera intrinsics, and a stream of poses.
+            </summary>
+            <param name="encodedImage">The stream of encoded images.</param>
+            <param name="cameraIntrinsics">A stream of camera intrinsics.</param>
+            <param name="cameraPose">A stream of camera poses.</param>
+            <param name="cameraIntrinsicsInterpolator">The interpolator for the camera intrinsics stream.</param>
+            <param name="cameraPoseInterpolator">The interpolator for the camera pose stream.</param>
+            <param name="encodedImageDeliveryPolicy">An optional delivery policy for the encoded image stream.</param>
+            <param name="cameraIntrinsicsDeliveryPolicy">An optional delivery policy for the camera intrinsics stream.</param>
+            <param name="cameraPoseDeliveryPolicy">An optional delivery policy for the camera pose stream.</param>
+            <param name="encodedImageAndCameraIntrinsicsDeliveryPolicy">An optional delivery policy for the tuple of encoded image and camera intrinsics stream.</param>
+            <returns>Created <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedImageCameraView"/> stream.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.ImageCameraView">
+            <summary>
+            Represents a camera view of an image.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageCameraView.#ctor(Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image},Microsoft.Psi.Calibration.ICameraIntrinsics,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageCameraView"/> class.
+            </summary>
+            <param name="image">The image viewed by the spatial camera.</param>
+            <param name="cameraIntrinsics">Intrinsics of the camera.</param>
+            <param name="cameraPose">Pose of the camera.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageCameraView.CreateProducer(Microsoft.Psi.IProducer{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image}},Microsoft.Psi.IProducer{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.IProducer{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.Interpolator{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.Interpolator{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image}},Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Calibration.ICameraIntrinsics},Microsoft.Psi.DeliveryPolicy{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{System.ValueTuple{Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image},Microsoft.Psi.Calibration.ICameraIntrinsics}})">
+            <summary>
+            Creates an <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageCameraView"/> stream from a stream of images, a stream of camera intrinsics, and a stream of poses.
+            </summary>
+            <param name="image">The stream of images.</param>
+            <param name="cameraIntrinsics">A stream of camera intrinsics.</param>
+            <param name="cameraPose">A stream of camera poses.</param>
+            <param name="cameraIntrinsicsInterpolator">The interpolator for the camera intrinsics stream.</param>
+            <param name="cameraPoseInterpolator">The interpolator for the camera pose stream.</param>
+            <param name="imageDeliveryPolicy">An optional delivery policy for the image stream.</param>
+            <param name="cameraIntrinsicsDeliveryPolicy">An optional delivery policy for the camera intrinsics stream.</param>
+            <param name="cameraPoseDeliveryPolicy">An optional delivery policy for the camera pose stream.</param>
+            <param name="imageAndCameraIntrinsicsDeliveryPolicy">An optional delivery policy for the tuple of images and camera intrinsics stream.</param>
+            <returns>Created <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageCameraView"/> stream.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.ImageCameraView`1">
+            <summary>
+            Base class for implementing image camera views.
+            </summary>
+            <typeparam name="TImage">Type of image.</typeparam>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageCameraView`1.#ctor(Microsoft.Psi.Shared{`0},Microsoft.Psi.Calibration.ICameraIntrinsics,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageCameraView`1"/> class.
+            </summary>
+            <param name="image">The image.</param>
+            <param name="cameraIntrinsics">The camera intrinsics.</param>
+            <param name="cameraPose">The camera pose.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageCameraView`1.Dispose">
+            <inheritdoc />
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Operators">
+            <summary>
+            Implements a variety of operators and extension methods.
+            </summary>
+            <summary>
+            Implements operators for processing image rectangle 3Ds.
+            </summary>
+            <summary>
+            Implements various operators for manipulating euclidean entities.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Scale(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.ImageCameraView},System.Single,System.Single,Microsoft.Psi.Imaging.SamplingMode,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.ImageCameraView},System.Func{System.Int32,System.Int32,Microsoft.Psi.Imaging.PixelFormat,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image}},System.String)">
+            <summary>
+            Converts the stream of image camera views to a different pixel format.
+            </summary>
+            <param name="source">The source stream of image camera views.</param>
+            <param name="scaleX">Scale factor for X.</param>
+            <param name="scaleY">Scale factor for Y.</param>
+            <param name="samplingMode">Method for sampling pixels when rescaling.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="sharedImageAllocator">Optional image allocator for creating new shared images.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>The resulting stream.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Convert(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.ImageCameraView},Microsoft.Psi.Imaging.PixelFormat,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.ImageCameraView},System.Func{System.Int32,System.Int32,Microsoft.Psi.Imaging.PixelFormat,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image}},System.String)">
+            <summary>
+            Converts the stream of image camera views to a different pixel format.
+            </summary>
+            <param name="source">The source stream of image camera views.</param>
+            <param name="pixelFormat">The pixel format to convert to.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="sharedImageAllocator">Optional image allocator for creating new shared images.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>The resulting stream.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Encode(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.ImageCameraView},Microsoft.Psi.Imaging.IImageToStreamEncoder,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.ImageCameraView},System.String)">
+            <summary>
+            Encodes an image camera view using a specified image encoder.
+            </summary>
+            <param name="source">The source stream of image camera views.</param>
+            <param name="encoder">The image encoder to use.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream of encoded image camera views.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Encode(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.DepthImageCameraView},Microsoft.Psi.Imaging.IDepthImageToStreamEncoder,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.DepthImageCameraView},System.String)">
+            <summary>
+            Encodes a depth image camera view using a specified image encoder.
+            </summary>
+            <param name="source">The source stream of depth image camera views.</param>
+            <param name="encoder">The image encoder to use.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream of encoded depth image camera views.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Decode(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.EncodedImageCameraView},Microsoft.Psi.Imaging.IImageFromStreamDecoder,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.EncodedImageCameraView},System.String)">
+            <summary>
+            Decodes an encoded image camera view using a specified image decoder.
+            </summary>
+            <param name="source">The source stream of encoded image camera views.</param>
+            <param name="decoder">The image decoder to use.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream of decoded image camera views.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Decode(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageCameraView},Microsoft.Psi.Imaging.IDepthImageFromStreamDecoder,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageCameraView},System.String)">
+            <summary>
+            Decodes an encoded depth image camera view using a specified image decoder.
+            </summary>
+            <param name="source">The source stream of encoded depth image camera views.</param>
+            <param name="decoder">The depth image decoder to use.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream of decoded depth image camera views.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Encode(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D},Microsoft.Psi.Imaging.IImageToStreamEncoder,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D},System.String)">
+            <summary>
+            Encodes an image rectangle using a specified image encoder.
+            </summary>
+            <param name="source">The source stream of image rectangles.</param>
+            <param name="encoder">The image encoder to use.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream of encoded image rectangles.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Encode(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D},Microsoft.Psi.Imaging.IDepthImageToStreamEncoder,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D},System.String)">
+            <summary>
+            Encodes a depth image rectangle using a specified depth image encoder.
+            </summary>
+            <param name="source">The source stream of depth image rectangles.</param>
+            <param name="encoder">The depth image encoder to use.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream of encoded depth image rectangles.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Decode(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D},Microsoft.Psi.Imaging.IImageFromStreamDecoder,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D},System.String)">
+            <summary>
+            Decodes an encoded image image rectangle using a specified image decoder.
+            </summary>
+            <param name="source">The source stream of encoded image rectangles.</param>
+            <param name="decoder">The image decoder to use.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream of decoded image rectangles.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Decode(Microsoft.Psi.IProducer{Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D},Microsoft.Psi.Imaging.IDepthImageFromStreamDecoder,Microsoft.Psi.DeliveryPolicy{Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D},System.String)">
+            <summary>
+            Decodes an encoded depth image image rectangle using a specified depth image decoder.
+            </summary>
+            <param name="source">The source stream of encoded depth image rectangles.</param>
+            <param name="decoder">The depth image decoder to use.</param>
+            <param name="deliveryPolicy">An optional delivery policy.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream of decoded depth image rectangles.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Transform(MathNet.Spatial.Euclidean.CoordinateSystem,Microsoft.Psi.Spatial.Euclidean.PointCloud3D)">
+            <summary>
+            Transforms a point cloud by a coordinate system.
+            </summary>
+            <param name="coordinateSystem">The coordinate system.</param>
+            <param name="pointCloud3D">The point cloud.</param>
+            <returns>The transformed point cloud.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Transform(MathNet.Spatial.Euclidean.CoordinateSystem,Microsoft.Psi.Spatial.Euclidean.Rectangle3D)">
+            <summary>
+            Transforms a rectangle by a coordinate system.
+            </summary>
+            <param name="coordinateSystem">The coordinate system.</param>
+            <param name="rectangle3D">The rectangle.</param>
+            <returns>The transformed rectangle.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.Transform(MathNet.Spatial.Euclidean.CoordinateSystem,Microsoft.Psi.Spatial.Euclidean.Box3D)">
+            <summary>
+            Transforms a box by a coordinate system.
+            </summary>
+            <param name="coordinateSystem">The coordinate system.</param>
+            <param name="box3D">The box.</param>
+            <returns>The transformed box.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.GetLinearVelocity3D(Microsoft.Psi.IProducer{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{MathNet.Spatial.Euclidean.CoordinateSystem},System.String)">
+            <summary>
+            Computes the linear velocity of a coordinate system.
+            </summary>
+            <param name="source">The source stream of coordinate systems.</param>
+            <param name="deliveryPolicy">An optional delivery policy parameter.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream containing the linear velocity of the specified point.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.GetLinearVelocity3D``1(Microsoft.Psi.IProducer{``0},System.Func{``0,System.Nullable{MathNet.Spatial.Euclidean.Point3D}},Microsoft.Psi.DeliveryPolicy{``0},System.String)">
+            <summary>
+            Computes the linear velocity of an object.
+            </summary>
+            <typeparam name="T">The type of the object.</typeparam>
+            <param name="source">The source stream of points.</param>
+            <param name="getLocation">A function that specifies the location of the object.</param>
+            <param name="deliveryPolicy">An optional delivery policy parameter.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream containing the linear velocity of the specified point.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.ComputeVelocity(Microsoft.Psi.IProducer{MathNet.Spatial.Euclidean.CoordinateSystem},Microsoft.Psi.DeliveryPolicy{MathNet.Spatial.Euclidean.CoordinateSystem},System.String)">
+            <summary>
+            Computes the velocity (with linear and angular components) of streaming <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> poses.
+            </summary>
+            <param name="source">The source stream of <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> poses.</param>
+            <param name="deliveryPolicy">An optional delivery policy parameter.</param>
+            <param name="name">An optional name for the stream operator.</param>
+            <returns>A stream containing the computed velocities.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.ToRotationMatrix(MathNet.Spatial.Euclidean.UnitVector3D,System.Nullable{MathNet.Spatial.Euclidean.UnitVector3D})">
+            <summary>
+            Gets a rotation matrix corresponding to a forward vector.
+            </summary>
+            <param name="forwardVector3D">The specified forward vector.</param>
+            <param name="worldUpVector3D">Optional world "up" vector to use as reference when computing the rotation.
+            Defaults to <see cref="P:MathNet.Spatial.Euclidean.UnitVector3D.ZAxis"/>.</param>
+            <returns>The corresponding rotation matrix.</returns>
+            <remarks>The X axis of the matrix will correspond to the specified forward vector.</remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.ToSystemNumericsMatrix(MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Convert a <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> to the equivalent <see cref="T:System.Numerics.Matrix4x4"/>.
+            </summary>
+            <param name="coordinateSystem">The <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> to convert.</param>
+            <returns>The equivalent <see cref="T:System.Numerics.Matrix4x4"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.ToCoordinateSystem(System.Numerics.Matrix4x4)">
+            <summary>
+            Convert a <see cref="T:System.Numerics.Matrix4x4"/> to the equivalent <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.
+            </summary>
+            <param name="matrix">The <see cref="T:System.Numerics.Matrix4x4"/> to convert.</param>
+            <returns>The equivalent <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.InterpolateRay3D(MathNet.Spatial.Euclidean.Ray3D,MathNet.Spatial.Euclidean.Ray3D,System.Double)">
+            <summary>
+            Interpolates between two <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/> rays.
+            </summary>
+            <param name="ray3D1">The first <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/>.</param>
+            <param name="ray3D2">The second <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/>.</param>
+            <param name="amount">The amount to interpolate between the two <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/> objects.
+            A value between 0 and 1 will return an interpolation between the two values.
+            A value outside the 0-1 range will generate an extrapolated result.</param>
+            <returns>The interpolated <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.InterpolateCoordinateSystems(MathNet.Spatial.Euclidean.CoordinateSystem,MathNet.Spatial.Euclidean.CoordinateSystem,System.Double)">
+            <summary>
+            Interpolates between two <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/> poses, using spherical linear interpolation
+            (<see cref="M:System.Numerics.Quaternion.Slerp(System.Numerics.Quaternion,System.Numerics.Quaternion,System.Single)"/>) for rotation, and linear interpolation for translation.
+            </summary>
+            <param name="cs1">The first <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.</param>
+            <param name="cs2">The second <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.</param>
+            <param name="amount">The amount to interpolate between the two coordinate systems.
+            A value between 0 and 1 will return an interpolation between the two values.
+            A value outside the 0-1 range will generate an extrapolated result.</param>
+            <returns>The interpolated <see cref="T:MathNet.Spatial.Euclidean.CoordinateSystem"/>.</returns>
+            <remarks>Returns null if either input value is null.</remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.TryComputePlane(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.Plane@)">
+            <summary>
+            Try to compute a plane from three points.
+            </summary>
+            <param name="point1">First point.</param>
+            <param name="point2">Second point.</param>
+            <param name="point3">Third point.</param>
+            <param name="plane">(out) The computed plane.</param>
+            <returns>True if successful, or false if the three points are collinear.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Operators.TriangleContainsPoint(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.Point3D)">
+            <summary>
+            Use barycentric coordinates to determine whether a triangle contains a point.
+            The triangle is represented as three vertices.
+            </summary>
+            <param name="queryPoint">The point to test.</param>
+            <param name="triangleVertexA">Triangle's first vertex.</param>
+            <param name="triangleVertexB">Triangle's second vertex.</param>
+            <param name="triangleVertexC">Triangle's third vertex.</param>
+            <returns>True if the triangle contains the point.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.PointCloud3DCameraView">
+            <summary>
+            Represents a camera view of a 3D point cloud.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3DCameraView.#ctor(Microsoft.Psi.Spatial.Euclidean.PointCloud3D,Microsoft.Psi.Calibration.ICameraIntrinsics,MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.PointCloud3DCameraView"/> class.
+            </summary>
+            <param name="pointCloud3D">The 3D point cloud.</param>
+            <param name="cameraIntrinsics">Intrinsics of the camera.</param>
+            <param name="cameraPose">Pose of the camera.</param>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Constants">
+            <summary>
+            Defines spatial constants.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Constants.HorizontalPlane">
+            <summary>
+            The horizontal plane.
+            </summary>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D">
+            <summary>
+            Represents a coordinate system velocity composing both a linear and angular velocity.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.Angular">
+            <summary>
+            The angular velocity corresponding to the speed and direction of rotation.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.Linear">
+            <summary>
+            The linear velocity corresponding to the speed and direction of translation.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.#ctor(Microsoft.Psi.Spatial.Euclidean.AngularVelocity3D,Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D"/> struct.
+            </summary>
+            <param name="angularVelocity">The angular velocity component.</param>
+            <param name="linearVelocity">The linear velocity component.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.#ctor(MathNet.Spatial.Euclidean.CoordinateSystem,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Units.Angle,MathNet.Spatial.Euclidean.UnitVector3D,System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D"/> struct.
+            </summary>
+            <param name="originCoordinateSystem">The starting coordinate system.</param>
+            <param name="rotationAxisDirection">The axis direction of rotation for the angular velocity.</param>
+            <param name="angularVelocityMagnitude">The magnitude (per-second speed) of the angular velocity.</param>
+            <param name="linearDirection">The direction of linear velocity.</param>
+            <param name="linearVelocityMagnitude">The magnitude (per-second speed) of the linear velocity.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.#ctor(MathNet.Spatial.Euclidean.CoordinateSystem,MathNet.Spatial.Euclidean.CoordinateSystem,System.TimeSpan,System.Nullable{MathNet.Spatial.Units.Angle})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D"/> struct.
+            </summary>
+            <param name="originCoordinateSystem">The origin coordinate system.</param>
+            <param name="destinationCoordinateSystem">A destination coordinate system.</param>
+            <param name="time">The time it took to reach the destination coordinate system.</param>
+            <param name="angleEpsilon">An optional angle epsilon parameter used to determine when
+            the computed rotation matrix contains a zero-rotation (by default 0.01 degrees).</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.op_Equality(Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D,Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D)">
+            <summary>
+            Returns a value indicating whether the specified velocities are the same.
+            </summary>
+            <param name="left">The first velocity.</param>
+            <param name="right">The second velocity.</param>
+            <returns>True if the velocities are the same; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.op_Inequality(Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D,Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D)">
+            <summary>
+            Returns a value indicating whether the specified velocities are different.
+            </summary>
+            <param name="left">The first velocity.</param>
+            <param name="right">The second velocity.</param>
+            <returns>True if the velocities are different; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.Equals(Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.Equals(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.GetHashCode">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.ComputeDestination(System.TimeSpan)">
+            <summary>
+            Computes the destination coordinate system, if this velocity is followed for a given amount of time.
+            </summary>
+            <param name="time">The span of time to compute over.</param>
+            <returns>The destination coordinate system.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.CustomSerializer">
+            <summary>
+            Provides custom read- backcompat serialization for <see cref="T:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D"/> objects.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.CustomSerializer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.CustomSerializer"/> class.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.CustomSerializer.InitializeBackCompatSerializationHandlers(System.Int32,Microsoft.Psi.Serialization.KnownSerializers,Microsoft.Psi.Serialization.TypeSchema)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D.CustomSerializer.BackCompatDeserialize(System.Int32,Microsoft.Psi.Common.BufferReader,Microsoft.Psi.Spatial.Euclidean.CoordinateSystemVelocity3D@,Microsoft.Psi.Serialization.SerializationContext)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D">
+            <summary>
+            Represents a depth image positioned in a 2D rectangle embedded in 3D space.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D.#ctor(Microsoft.Psi.Spatial.Euclidean.Rectangle3D,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D"/> class.
+            </summary>
+            <param name="rectangle">The rectangle in 3D space to contain the depth image.</param>
+            <param name="depthImage">The depth image.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,System.Double,System.Double,System.Double,System.Double,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D"/> class.
+            </summary>
+            <param name="origin">The origin of the depth image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the depth image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the depth image rectangle.</param>
+            <param name="left">The left edge of the depth image rectangle (relative to origin along the width axis).</param>
+            <param name="bottom">The bottom edge of the depth image rectangle (relative to origin along the height axis).</param>
+            <param name="width">The width of the depth image rectangle.</param>
+            <param name="height">The height of the depth image rectangle.</param>
+            <param name="depthImage">The depth image.</param>
+            <remarks>
+            The edges of the depth image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D.#ctor(System.Double,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D"/> class.
+            </summary>
+            <param name="scale">The scale to use when calculating metric corner offsets from depth image pixel width and height.</param>
+            <param name="origin">The origin of the depth image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the depth image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the depth image rectangle.</param>
+            <param name="depthImage">The depth image.</param>
+            <remarks>
+            The (left, bottom) corner of the depth image rectangle is set to the origin (0, 0), and (width, height) are calculated from multiplying
+            the depth image pixel width and height respectively by a scaling parameter.
+            The edges of the depth image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D.TryGetPixel(MathNet.Spatial.Euclidean.Point3D,System.Nullable{System.UInt16}@)">
+            <summary>
+            Tries to get the nearest pixel value, first projecting the input point into the plane of the 3D rectangle
+            to determine image space pixel coordinates.
+            </summary>
+            <param name="point">The desired point to project into the depth image rectangle and get a pixel value for.</param>
+            <param name="pixelValue">Pixel value (output).</param>
+            <returns>True if the point could be projected within the bounds of the depth image, false otherwise.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.DepthImageRectangle3D.TrySetPixel(MathNet.Spatial.Euclidean.Point3D,System.UInt16)">
+            <summary>
+            Tries to set the nearest pixel to a given value, first projecting the input point into the plane of the 3D rectangle
+            to determine image space pixel coordinates.
+            </summary>
+            <param name="point">The desired point to project into the depth image rectangle and set a pixel value for.</param>
+            <param name="pixelValue">Value to set pixel to.</param>
+            <returns>True if the point could be projected within the bounds of the depth image, false otherwise.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D">
+            <summary>
+            Represents an encoded depth image positioned in a 2D rectangle embedded in 3D space.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D.#ctor(Microsoft.Psi.Spatial.Euclidean.Rectangle3D,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedDepthImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D"/> class.
+            </summary>
+            <param name="rectangle">The rectangle in 3D space to contain the encoded depth image.</param>
+            <param name="depthImage">The encoded depth image.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,System.Double,System.Double,System.Double,System.Double,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedDepthImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D"/> class.
+            </summary>
+            <param name="origin">The origin of the encoded depth image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the encoded depth image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the encoded depth image rectangle.</param>
+            <param name="left">The left edge of the encoded depth image rectangle (relative to origin along the width axis).</param>
+            <param name="bottom">The bottom edge of the encoded depth image rectangle (relative to origin along the height axis).</param>
+            <param name="width">The width of the encoded depth image rectangle.</param>
+            <param name="height">The height of the encoded depth image rectangle.</param>
+            <param name="depthImage">The encoded depth image.</param>
+            <remarks>
+            The edges of the encoded depth image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D.#ctor(System.Double,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedDepthImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedDepthImageRectangle3D"/> class.
+            </summary>
+            <param name="scale">The scale to use when calculating metric corner offsets from depth image pixel width and height.</param>
+            <param name="origin">The origin of the encoded depth image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the encoded depth image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the encoded depth image rectangle.</param>
+            <param name="depthImage">The encoded depth image.</param>
+            <remarks>
+            The (left, bottom) corner of the encoded depth image rectangle is set to the origin (0, 0), and (width, height) are calculated from multiplying
+            the encoded depth image pixel width and height respectively by a scaling parameter.
+            The edges of the encoded depth image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D">
+            <summary>
+            Represents an encoded image positioned in a 2D rectangle embedded in 3D space.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D.#ctor(Microsoft.Psi.Spatial.Euclidean.Rectangle3D,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D"/> class.
+            </summary>
+            <param name="rectangle">The rectangle in 3D space to contain the encoded image.</param>
+            <param name="image">The encoded image.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,System.Double,System.Double,System.Double,System.Double,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D"/> class.
+            </summary>
+            <param name="origin">The origin of the encoded image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the encoded image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the encoded image rectangle.</param>
+            <param name="left">The left edge of the encoded image rectangle (relative to origin along the width axis).</param>
+            <param name="bottom">The bottom edge of the encoded image rectangle (relative to origin along the height axis).</param>
+            <param name="width">The width of the encoded image rectangle.</param>
+            <param name="height">The height of the encoded image rectangle.</param>
+            <param name="image">The encoded image.</param>
+            <remarks>
+            The edges of the encoded image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D.#ctor(System.Double,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.EncodedImage})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.EncodedImageRectangle3D"/> class.
+            </summary>
+            <param name="scale">The scale to use when calculating metric corner offsets from image pixel width and height.</param>
+            <param name="origin">The origin of the encoded image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the encoded image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the encoded image rectangle.</param>
+            <param name="image">The encoded image.</param>
+            <remarks>
+            The (left, bottom) corner of the encoded image rectangle is set to the origin (0, 0), and (width, height) are calculated from multiplying
+            the encoded image pixel width and height respectively by a scaling parameter.
+            The edges of the encoded image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D">
+            <summary>
+            Represents an image positioned in a 2D rectangle embedded in 3D space.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D.#ctor(Microsoft.Psi.Spatial.Euclidean.Rectangle3D,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D"/> class.
+            </summary>
+            <param name="rectangle">The rectangle in 3D space to contain the image.</param>
+            <param name="image">The image.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,System.Double,System.Double,System.Double,System.Double,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D"/> class.
+            </summary>
+            <param name="origin">The origin of the image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the image rectangle.</param>
+            <param name="left">The left edge of the image rectangle (relative to origin along the width axis).</param>
+            <param name="bottom">The bottom edge of the image rectangle (relative to origin along the height axis).</param>
+            <param name="width">The width of the image rectangle.</param>
+            <param name="height">The height of the image rectangle.</param>
+            <param name="image">The image.</param>
+            <remarks>
+            The edges of the image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D.#ctor(System.Double,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,Microsoft.Psi.Shared{Microsoft.Psi.Imaging.Image})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D"/> class.
+            </summary>
+            <param name="scale">The scale to use when calculating metric corner offsets from image pixel width and height.</param>
+            <param name="origin">The origin of the image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the image rectangle.</param>
+            <param name="image">The image.</param>
+            <remarks>
+            The (left, bottom) corner of the image rectangle is set to the origin (0, 0), and (width, height) are calculated
+            from multiplying the image pixel width and height respectively by a scaling parameter.
+            The edges of the image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D.TryGetPixel(MathNet.Spatial.Euclidean.Point3D,System.Int32@,System.Int32@,System.Int32@,System.Int32@)">
+            <summary>
+            Tries to get the nearest pixel value, first projecting the input point into the plane of the 3D rectangle
+            to determine image space pixel coordinates.
+            </summary>
+            <param name="point">The desired point to project into the image rectangle and get a pixel value for.</param>
+            <param name="r">Red channel's value (output).</param>
+            <param name="g">Green channel's value (output).</param>
+            <param name="b">Blue channel's value (output).</param>
+            <param name="a">Alpha channel's value (output).</param>
+            <returns>True if the point could be projected within the bounds of the image, false otherwise.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D.TrySetPixel(MathNet.Spatial.Euclidean.Point3D,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Tries to set the nearest pixel to a given value, first projecting the input point into the plane of the 3D rectangle
+            to determine image space pixel coordinates.
+            </summary>
+            <param name="point">The desired point to project into the image rectangle and set a pixel value for.</param>
+            <param name="r">Red channel's value.</param>
+            <param name="g">Green channel's value.</param>
+            <param name="b">Blue channel's value.</param>
+            <param name="a">Alpha channel's value.</param>
+            <returns>True if the point could be projected within the bounds of the image, false otherwise.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D.TrySetPixel(MathNet.Spatial.Euclidean.Point3D,System.Int32)">
+            <summary>
+            Tries to set the nearest pixel to a given gray value, first projecting the input point into the plane of the 3D rectangle
+            to determine image space pixel coordinates.
+            </summary>
+            <param name="point">The desired point to project into the image rectangle and set a pixel value for.</param>
+            <param name="gray">Gray value to set pixel to.</param>
+            <returns>True if the point could be projected within the bounds of the image, false otherwise.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1">
+            <summary>
+            Represents an image positioned in a 2D rectangle embedded in 3D space.
+            </summary>
+            <typeparam name="T">Type of image.</typeparam>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1.#ctor(Microsoft.Psi.Spatial.Euclidean.Rectangle3D,Microsoft.Psi.Shared{`0})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1"/> class.
+            </summary>
+            <param name="rectangle">The rectangle in 3D space to contain the image.</param>
+            <param name="image">The image.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,System.Double,System.Double,System.Double,System.Double,Microsoft.Psi.Shared{`0})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1"/> class.
+            </summary>
+            <param name="origin">The origin of the image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the image rectangle.</param>
+            <param name="left">The left edge of the image rectangle (relative to origin along the width axis).</param>
+            <param name="bottom">The bottom edge of the image rectangle (relative to origin along the height axis).</param>
+            <param name="width">The width of the image rectangle.</param>
+            <param name="height">The height of the image rectangle.</param>
+            <param name="image">The image.</param>
+            <remarks>
+            The edges of the image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1.#ctor(System.Double,MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,Microsoft.Psi.Shared{`0})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1"/> class.
+            </summary>
+            <param name="scale">The scale to use when calculating metric corner offsets from image pixel width and height.</param>
+            <param name="origin">The origin of the image rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the image rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the image rectangle.</param>
+            <param name="image">The image.</param>
+            <remarks>
+            The (left, bottom) corner of the image rectangle is set to the origin (0, 0), and (width, height) are calculated
+            from multiplying the image pixel width and height respectively by a scaling parameter.
+            The edges of the image rectangle are aligned to the specified width and height axes.
+            </remarks>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1.Rectangle3D">
+            <summary>
+            Gets the rectangle.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1.Image">
+            <summary>
+            Gets the image.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.ImageRectangle3D`1.TryGetPixelCoordinates(MathNet.Spatial.Euclidean.Point3D,System.Int32@,System.Int32@,System.Double)">
+            <summary>
+            Get the pixel coordinates that map to a given 3d point location.
+            </summary>
+            <param name="point">The 3d point in "global" coordinates.</param>
+            <param name="u">The pixel u coordinate (output).</param>
+            <param name="v">The pixel v coordinate (output).</param>
+            <param name="maxPlaneDistance">The maximum allowed distance for projecting the point to the rectangular image plane.</param>
+            <returns>True if the point could be projected within the bounds of the image rectangle, false otherwise.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D">
+            <summary>
+            Represents a linear velocity from a starting point in 3D space.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.Origin">
+            <summary>
+            The starting point of origin.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.Direction">
+            <summary>
+            The vector direction of motion of the velocity.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.Magnitude">
+            <summary>
+            The scalar magnitude (per-second speed) of the velocity.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D"/> struct.
+            </summary>
+            <param name="origin">The starting point of origin.</param>
+            <param name="direction">The unit vector indicating the direction of velocity.</param>
+            <param name="magnitude">The scalar magnitude (per-second speed) of the velocity.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.Point3D,System.TimeSpan)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D"/> struct.
+            </summary>
+            <param name="origin">The starting point of origin.</param>
+            <param name="destinationPoint">A destination point.</param>
+            <param name="time">The time taken to reach that destination point.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.op_Equality(Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D,Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D)">
+            <summary>
+            Returns a value indicating whether the specified velocities are the same.
+            </summary>
+            <param name="left">The first velocity.</param>
+            <param name="right">The second velocity.</param>
+            <returns>True if the velocities are the same; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.op_Inequality(Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D,Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D)">
+            <summary>
+            Returns a value indicating whether the specified velocities are different.
+            </summary>
+            <param name="left">The first velocity.</param>
+            <param name="right">The second velocity.</param>
+            <returns>True if the velocities are different; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.Equals(Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.Equals(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.GetHashCode">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.ComputeDestination(System.TimeSpan)">
+            <summary>
+            Computes the destination point, if this velocity is followed for a given amount of time.
+            </summary>
+            <param name="time">The span of time to compute over.</param>
+            <returns>The destination point.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.CustomSerializer">
+            <summary>
+            Provides backcompat serialization for <see cref="T:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D"/> objects.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.CustomSerializer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.CustomSerializer"/> class.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.CustomSerializer.InitializeBackCompatSerializationHandlers(System.Int32,Microsoft.Psi.Serialization.KnownSerializers,Microsoft.Psi.Serialization.TypeSchema)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D.CustomSerializer.BackCompatDeserialize(System.Int32,Microsoft.Psi.Common.BufferReader,Microsoft.Psi.Spatial.Euclidean.LinearVelocity3D@,Microsoft.Psi.Serialization.SerializationContext)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Mesh3D">
+            <summary>
+            Represents a 3-dimensional surface mesh.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Mesh3D.pose">
+            <summary>
+            The private pose (used to determine if the Pose has been mutated and update the inversePose).
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Mesh3D.inversePose">
+            <summary>
+            The inverse pose (cached for efficiently resolving various queries, e.g., ray intersection).
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Mesh3D.#ctor(MathNet.Spatial.Euclidean.Point3D[],System.UInt32[],MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Mesh3D"/> class.
+            </summary>
+            <param name="vertices">Vertex points.</param>
+            <param name="triangleIndices">Triangle indices.</param>
+            <param name="pose">An optional pose for the mesh (by default, at origin).</param>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Mesh3D.Vertices">
+            <summary>
+            Gets mesh vertex points.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Mesh3D.TriangleIndices">
+            <summary>
+            Gets mesh triangle indices.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Mesh3D.Pose">
+            <summary>
+            Gets the pose of the mesh.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Mesh3D.ToPointCloud3D">
+            <summary>
+            Converts the mesh vertices to a point cloud.
+            </summary>
+            <returns>A <see cref="T:Microsoft.Psi.Spatial.Euclidean.PointCloud3D"/> for the mesh vertices.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Mesh3D.IntersectionWith(MathNet.Spatial.Euclidean.Ray3D)">
+            <summary>
+            Computes the intersection point between a 3D ray and this mesh by testing the intersection with every triangle.
+            </summary>
+            <param name="ray3d">The 3D ray.</param>
+            <returns>The intersection point, if one exists.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Mesh3D.ClosestPoint(MathNet.Spatial.Euclidean.Point3D)">
+            <summary>
+            Computes the point on the mesh that is closest to the given query point.
+            </summary>
+            <param name="queryPoint">The query point.</param>
+            <returns>The point on the surface of the mesh that is closest.</returns>
+            <remarks>The computed point can be anywhere on the mesh's faces. It does not need to be a mesh vertex.</remarks>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Mesh3D.CustomSerializer">
+            <summary>
+            Provides custom read- backcompat serialization for <see cref="T:Microsoft.Psi.Spatial.Euclidean.Mesh3D"/> objects.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Mesh3D.CustomSerializer.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Mesh3D.CustomSerializer"/> class.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Mesh3D.CustomSerializer.InitializeBackCompatSerializationHandlers(System.Int32,Microsoft.Psi.Serialization.KnownSerializers,Microsoft.Psi.Serialization.TypeSchema)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Mesh3D.CustomSerializer.BackCompatDeserialize(System.Int32,Microsoft.Psi.Common.BufferReader,Microsoft.Psi.Spatial.Euclidean.Mesh3D@,Microsoft.Psi.Serialization.SerializationContext)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.PointCloud3D">
+            <summary>
+            Represents a point cloud in 3D space.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.Empty">
+            <summary>
+            Gets the empty point cloud.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.#ctor(System.Collections.Generic.IEnumerable{MathNet.Spatial.Euclidean.Point3D})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.PointCloud3D"/> class.
+            </summary>
+            <param name="points">The set of points.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.#ctor(MathNet.Numerics.LinearAlgebra.Matrix{System.Double})">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.PointCloud3D"/> class.
+            </summary>
+            <param name="points">The set of points expressed in a count x 4 matrix.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.PointCloud3D"/> class.
+            </summary>
+            <remarks>This private constructor creates an empty point cloud.</remarks>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.IsEmpty">
+            <summary>
+            Gets a value indicating whether the point cloud is empty.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.NumberOfPoints">
+            <summary>
+            Gets the number of points in the point cloud.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.Centroid">
+            <summary>
+            Gets the centroid of the point cloud.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.MinX">
+            <summary>
+            Gets the minimum X-value in the point could.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.MaxX">
+            <summary>
+            Gets the maximum X-value in the point could.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.MinY">
+            <summary>
+            Gets the minimum Y-value in the point could.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.MaxY">
+            <summary>
+            Gets the maximum Y-value in the point could.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.MinZ">
+            <summary>
+            Gets the minimum Z-value in the point could.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.MaxZ">
+            <summary>
+            Gets the maximum Z-value in the point could.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.FromDepthImage(Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage},Microsoft.Psi.Calibration.ICameraIntrinsics,System.Int32,System.Boolean,System.Boolean)">
+            <summary>
+            Create a point cloud from a shared depth image.
+            </summary>
+            <param name="depthImage">The depth image.</param>
+            <param name="depthCameraIntrinsics">The depth camera intrinsics.</param>
+            <param name="sparsity">An optional parameter to specify how sparsely to sample pixels (by default 1).</param>
+            <param name="undistort">An optional parameter that specifies whether to undistort when projecting through the intrinsics.</param>
+            <param name="robustPointsOnly">An optional parameter that indicates to return only robust points (where the nearby depth estimates are not zero).</param>
+            <returns>The corresponding point cloud.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.FromDepthImage(Microsoft.Psi.Shared{Microsoft.Psi.Imaging.DepthImage},MathNet.Spatial.Euclidean.Point3D[0:,0:],System.Int32,System.Boolean)">
+            <summary>
+            Create a point cloud from a shared depth image.
+            </summary>
+            <param name="depthImage">The depth image.</param>
+            <param name="cameraSpaceMapping">A camera space mapping matrix.</param>
+            <param name="sparsity">An optional parameter to specify how sparsely to sample pixels (by default 1).</param>
+            <param name="robustPointsOnly">An optional parameter that indicates to return only robust points (where the nearby depth estimates are not zero).</param>
+            <returns>The corresponding point cloud.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.FromDepthImage(Microsoft.Psi.Imaging.DepthImage,Microsoft.Psi.Calibration.ICameraIntrinsics,System.Int32,System.Boolean,System.Boolean)">
+            <summary>
+            Create a point cloud from a depth image.
+            </summary>
+            <param name="depthImage">The depth image.</param>
+            <param name="depthCameraIntrinsics">The depth camera intrinsics.</param>
+            <param name="sparsity">An optional parameter to specify how sparsely to sample pixels (by default 1).</param>
+            <param name="undistort">An optional parameter that specifies whether to undistort when projecting through the intrinsics.</param>
+            <param name="robustPointsOnly">An optional parameter that indicates to return only robust points (where the nearby depth estimates are not zero).</param>
+            <returns>The corresponding point cloud.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.FromDepthImage(Microsoft.Psi.Imaging.DepthImage,MathNet.Spatial.Euclidean.Point3D[0:,0:],System.Int32,System.Boolean)">
+            <summary>
+            Create a point cloud from a depth image.
+            </summary>
+            <param name="depthImage">The depth image.</param>
+            <param name="cameraSpaceMapping">A camera space mapping matrix.</param>
+            <param name="sparsity">An optional parameter to specify how sparsely to sample pixels (by default 1).</param>
+            <param name="robustPointsOnly">An optional parameter that indicates to return only robust points (where the nearby depth estimates are not zero).</param>
+            <returns>The corresponding point cloud.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.DistanceTo(MathNet.Spatial.Euclidean.Ray3D)">
+            <summary>
+            Computes the distance from every point in the cloud to a specified <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/>.
+            </summary>
+            <param name="ray3D">The <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/> to compute the distance to.</param>
+            <returns>A vector containing distances from every point in the cloud to the <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.ClosestPointTo(MathNet.Spatial.Euclidean.Ray3D)">
+            <summary>
+            Gets the closest point in the cloud to a specified <see cref="T:MathNet.Spatial.Euclidean.Ray3D"/>.
+            </summary>
+            <param name="ray3D">The ray to compute the closest point to.</param>
+            <returns>The closest point in the cloud to the specified ray.</returns>
+            <remarks>
+            If multiple points are at the minimum distance, the method returns the
+            first of these (in the order the points appear in the cloud).
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.IntersectionWith(Microsoft.Psi.Spatial.Euclidean.Box3D)">
+            <summary>
+            Gets the intersection between the point cloud and a specified 3D box.
+            </summary>
+            <param name="box3D">The specify 3D box.</param>
+            <returns>A point cloud that falls within the specified 3D box.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.TransformBy(MathNet.Spatial.Euclidean.CoordinateSystem)">
+            <summary>
+            Transforms the point cloud by a coordinate system.
+            </summary>
+            <param name="coordinateSystem">The coordinate system to transform the point cloud by.</param>
+            <returns>The transformed point cloud.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.Multiply(System.Double)">
+            <summary>
+            Scales the point cloud by a specified value.
+            </summary>
+            <param name="scalar">The value to scale the point cloud by.</param>
+            <returns>The scaled point cloud.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.ToList">
+            <summary>
+            Converts the point cloud to a list of <see cref="T:MathNet.Spatial.Euclidean.Point3D"/>.
+            </summary>
+            <returns>The list of <see cref="T:MathNet.Spatial.Euclidean.Point3D"/>.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.GetEnumerator">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.PointCloud3D.System#Collections#IEnumerable#GetEnumerator">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Rectangle3D">
+            <summary>
+            Represents a 2-dimensional rectangle embedded in 3D space.
+            </summary>
+            <remarks>
+            The rectangle is characterized by its four corner points.
+            </remarks>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.EdgeIndices">
+            <summary>
+            Gets the indices for the edges of a <see cref="T:Microsoft.Psi.Spatial.Euclidean.Rectangle3D"/>.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.TopLeft">
+            <summary>
+            Gets the top-left corner of the rectangle.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.BottomLeft">
+            <summary>
+            Gets the bottom-left corner of the rectangle.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.TopRight">
+            <summary>
+            Gets the top-right corner of the rectangle.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.BottomRight">
+            <summary>
+            Gets the bottom-right corner of the rectangle.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.IsDegenerate">
+            <summary>
+            Gets whether or not this rectangle is degenerate (0-length width or height).
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.Width">
+            <summary>
+            Gets the width.
+            </summary>
+        </member>
+        <member name="F:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.Height">
+            <summary>
+            Gets the height.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.#ctor(MathNet.Spatial.Euclidean.Point3D,MathNet.Spatial.Euclidean.UnitVector3D,MathNet.Spatial.Euclidean.UnitVector3D,System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Rectangle3D"/> struct.
+            </summary>
+            <param name="origin">The origin of the rectangle.</param>
+            <param name="widthAxis">The horizontal width axis of the rectangle.</param>
+            <param name="heightAxis">The vertical height axis of the rectangle.</param>
+            <param name="left">The left edge of the rectangle (relative to origin along the width axis).</param>
+            <param name="bottom">The bottom edge of the rectangle (relative to origin along the height axis).</param>
+            <param name="width">The width of the rectangle (must be positive).</param>
+            <param name="height">The height of the rectangle (must be positive).</param>
+            <remarks>
+            The edges of the rectangle are aligned to the specified width and height axes, which must be perpendicular.
+            </remarks>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.op_Equality(Microsoft.Psi.Spatial.Euclidean.Rectangle3D,Microsoft.Psi.Spatial.Euclidean.Rectangle3D)">
+            <summary>
+            Returns a value indicating whether the specified rectangles are the same.
+            </summary>
+            <param name="left">The first rectangle.</param>
+            <param name="right">The second rectangle.</param>
+            <returns>True if the rectangles are the same; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.op_Inequality(Microsoft.Psi.Spatial.Euclidean.Rectangle3D,Microsoft.Psi.Spatial.Euclidean.Rectangle3D)">
+            <summary>
+            Returns a value indicating whether the specified rectangles are different.
+            </summary>
+            <param name="left">The first rectangle.</param>
+            <param name="right">The second rectangle.</param>
+            <returns>True if the rectangles are different; otherwise false.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.GetCenter">
+            <summary>
+            Gets the center of the 3D rectangle.
+            </summary>
+            <returns>The center point of the rectangle.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.GetCorners">
+            <summary>
+            Gets the corners of the rectangle.
+            </summary>
+            <returns>An enumeration containing the rectangle corners.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.IntersectionWith(MathNet.Spatial.Euclidean.Ray3D,System.Double)">
+            <summary>
+            Computes the intersection between a 3D ray and this planar rectangle.
+            </summary>
+            <param name="ray3D">The 3D ray.</param>
+            <param name="tolerance">An optional tolerance to account for floating point errors.</param>
+            <returns>The intersection point, if one exists.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.ClosestPointTo(MathNet.Spatial.Euclidean.Point3D)">
+            <summary>
+            Computes the closest point in this planar rectangle to a specified 3D point.
+            </summary>
+            <param name="point3D">The 3D point to compute the closest point to.</param>
+            <returns>The closest point.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.GetPlane">
+            <summary>
+            Gets the <see cref="T:MathNet.Spatial.Euclidean.Plane"/> in which the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Rectangle3D"/> lies.
+            </summary>
+            <returns>The <see cref="T:MathNet.Spatial.Euclidean.Plane"/> in which the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Rectangle3D"/> lies.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.GetCenteredCoordinateSystem">
+            <summary>
+            Get a coordinate system pose, with origin at the center.
+            X-axis points in the facing direction of the normal.
+            Y-axis points in the width direction.
+            Z-axis points in the height direction.
+            </summary>
+            <returns>The centered coordinate system pose for the rectangle.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.Contains(MathNet.Spatial.Euclidean.Point3D,System.Double)">
+            <summary>
+            Determines whether the rectangle contains a specified point.
+            </summary>
+            <param name="point3D">The point.</param>
+            <param name="tolerance">An optional tolerance to account for floating point errors.</param>
+            <returns>True if the rectangle contains the specified point, false otherwise.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.Equals(Microsoft.Psi.Spatial.Euclidean.Rectangle3D)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.Equals(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Rectangle3D.GetHashCode">
+            <inheritdoc/>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.Voxel`1">
+            <summary>
+            Represents a voxel carrying data of a specified type.
+            </summary>
+            <typeparam name="T">The type of the voxel data.</typeparam>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Voxel`1.#ctor(System.ValueTuple{System.Int32,System.Int32,System.Int32},`0,System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.Voxel`1"/> class.
+            </summary>
+            <param name="index">The voxel index.</param>
+            <param name="value">The voxel value.</param>
+            <param name="voxelSize">The voxel size.</param>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Voxel`1.Index">
+            <summary>
+            Gets the voxel index.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Voxel`1.Value">
+            <summary>
+            Gets or sets the voxel value.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.Voxel`1.VoxelSize">
+            <summary>
+            Gets the voxel size.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Voxel`1.GetCenter">
+            <summary>
+            Gets the center point of the voxel.
+            </summary>
+            <returns>The center point of the voxel.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.Voxel`1.GetBounds3D">
+            <summary>
+            Gets the bounds of the voxel.
+            </summary>
+            <returns>The bounds of the voxel.</returns>
+        </member>
+        <member name="T:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1">
+            <summary>
+            Represents a voxel grid, with each voxel containing data of a specified type.
+            </summary>
+            <typeparam name="T">The type of data in the voxel.</typeparam>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.#ctor(System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="T:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1"/> class.
+            </summary>
+            <param name="voxelSize">The voxel size.</param>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.VoxelSize">
+            <summary>
+            Gets the voxel size in meters.
+            </summary>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Item(System.ValueTuple{System.Int32,System.Int32,System.Int32})">
+            <summary>
+            Gets the voxel for a specified index.
+            </summary>
+            <param name="index">The index.</param>
+            <returns>The voxel.</returns>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Item(System.Double,System.Double,System.Double)">
+            <summary>
+            Gets the voxel for a specified set of coordinates.
+            </summary>
+            <param name="x">The x coordinate.</param>
+            <param name="y">The y coordinate.</param>
+            <param name="z">The z coordinate.</param>
+            <returns>The voxel.</returns>
+        </member>
+        <member name="P:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Item(MathNet.Spatial.Euclidean.Point3D)">
+            <summary>
+            Gets the voxel for a specified 3D point.
+            </summary>
+            <param name="point3D">The 3D point.</param>
+            <returns>The voxel.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.GetIndex(System.Double,System.Double,System.Double)">
+            <summary>
+            Gets the voxel index for a specified set of coordinates.
+            </summary>
+            <param name="x">The x coordinate.</param>
+            <param name="y">The y coordinate.</param>
+            <param name="z">The z coordinate.</param>
+            <returns>The corresponding voxel index.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.GetIndex(MathNet.Spatial.Euclidean.Point3D)">
+            <summary>
+            Gets the voxel index for a specified 3D point.
+            </summary>
+            <param name="point3D">The specified 3D point.</param>
+            <returns>The corresponding voxel index.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Contains(System.ValueTuple{System.Int32,System.Int32,System.Int32})">
+            <summary>
+            Indicates whether the voxel grid contains a voxel at a specified index.
+            </summary>
+            <param name="index">The specified index.</param>
+            <returns>True if the voxel grid contains a voxel at the specified index.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Contains(MathNet.Spatial.Euclidean.Point3D)">
+            <summary>
+            Indicates whether the voxel grid covers a specified 3D point.
+            </summary>
+            <param name="point3D">The 3D point.</param>
+            <returns>True if the voxel grid covers the specified 3D point.</returns>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Add(System.ValueTuple{System.Int32,System.Int32,System.Int32},`0)">
+            <summary>
+            Adds a voxel to the grid at the specified index, with a specified value.
+            </summary>
+            <param name="index">The voxel index.</param>
+            <param name="value">The voxel value.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Remove(System.Predicate{`0})">
+            <summary>
+            Removes a set of voxels by a specified predicate on the voxel data.
+            </summary>
+            <param name="predicate">The predicate.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Remove(System.Predicate{System.ValueTuple{System.Int32,System.Int32,System.Int32}})">
+            <summary>
+            Removes a set of voxels by a specified predicate on the voxel index.
+            </summary>
+            <param name="predicate">The predicate.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.Remove(System.Predicate{Microsoft.Psi.Spatial.Euclidean.Voxel{`0}})">
+            <summary>
+            Removes a set of voxels by a specified predicate on the voxel.
+            </summary>
+            <param name="predicate">The predicate.</param>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.GetEnumerator">
+            <inheritdoc/>
+        </member>
+        <member name="M:Microsoft.Psi.Spatial.Euclidean.VoxelGrid`1.System#Collections#IEnumerable#GetEnumerator">
+            <inheritdoc/>
+        </member>
+    </members>
+</doc>

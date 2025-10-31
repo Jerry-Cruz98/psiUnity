@@ -1,0 +1,26 @@
+{
+    "name": "edu.gatech.coe.sail.psi.integrations.mrtk3",
+    "version": "1.0.0",
+    "displayName": "Psi Integration for MRTK3",
+    "description": "A bridge between Microsoft's Platform for Situated Intelligence (\\psi) and the Unity Engine, enabling real-time synchronization of multimodal streaming and visualization in HoloLens 2 AR environments.",
+    "unity": "2022.3",
+    "dependencies": {
+        "com.microsoft.mixedreality.openxr": "1.11.2",
+        "com.unity.inputsystem": "1.14.0",
+        "com.unity.xr.interaction.toolkit": "2.6.4",
+        "org.mixedrealitytoolkit.core": "3.2.2",
+        "org.mixedrealitytoolkit.input": "3.2.2",
+        "org.mixedrealitytoolkit.uxcomponents": "3.3.0"
+    },
+    "author": {
+        "name": "Symbiotic and Augmented Intelligence Laboratory (SAIL)",
+        "url": "https://sail.coe.gatech.edu/"
+    },
+    "samples": [
+        {
+            "displayName": "HoloLens Capture Sample",
+            "description": "A Unity clone of \\psi's HoloLens Capture App.",
+            "path": "Samples~/HoloLensCapture"
+        }
+    ]
+}
