@@ -1,4 +1,4 @@
-# Psi Integration for MRTK3
+# psiUnity: A Bridge Between Microsoft [psi](https://www.microsoft.com/en-us/research/project/platform-situated-intelligence/) and [MRTK3](https://learn.microsoft.com/en-us/windows/mixed-reality/mrtk-unity/mrtk3-overview/)
 
 ## Background
 
