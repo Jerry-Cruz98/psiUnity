@@ -114,6 +114,23 @@ For each of the extracted folders:
 
 ###### Building the Modified \\psi Codebase
 
+As mentioned earlier, \psi doesn't natively support Unity. To enable compatibility, we've made modifications to the core `Microsoft.Psi.Runtime` and `Microsoft.Psi.Interop` libraries. These modified versions need to be built and imported into your Unity project to replace the packages installed via NuGet.
+
+**Steps:**
+
+1. Open the `psi/Psi.sln` solution file (located in this repository) using Visual Studio 2022 or later.
+2. In the Solution Explorer, locate the following projects:
+   - `Microsoft.Psi` (under `Runtime`)
+   - `Microsoft.Psi.Interop` (under `Runtime`)
+3. Build each project for the **Release** configuration and **ARM64** platform. This ensures the libraries are compatible with the HoloLens 2 device.
+4. Once built, navigate to the output directories for each project (typically `psi/Sources/Runtime/[ProjectName]/bin/ARM64/Release/net6.0/`).
+5. For each project, copy the resulting `.dll` files into the corresponding NuGet package folder in your Unity project's `Assets/Packages/` directory:
+   - Copy `Microsoft.Psi.dll` to replace the one in `Microsoft.Psi.Runtime.0.19.100.1-beta/lib/net6.0/`
+   - Copy `Microsoft.Psi.Interop.dll` to replace the one in `Microsoft.Psi.Interop.0.19.100.1-beta/lib/net6.0/`
+6. In Unity's Inspector Window, configure each replaced `.dll` file:
+   - Set the platform to **WSAPlayer** only
+   - Set the CPU to **ARM64**
+   - Click "Apply" to save the settings
 
 
 ### Installing the Psi-Unity Integration Package
