@@ -287,5 +287,3 @@ Please note, dynamically loading the endpoint from a file:
 #### Managing the Data Capture Session
 
 To start and end a data capture session, simply call the `Connect()` and `Disconnect()` methods of the `PsiCaptureController`.
-
-### Extending the Data Streams
