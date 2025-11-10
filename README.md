@@ -139,11 +139,131 @@ While most of the references used by the PsiCaptureController are pre-configured
 
 ## Using the Package
 
-### General Architecture
+The Psi-Unity Integration follows a modular architecture designed to seamlessly bridge Unity-based HoloLens 2 applications with the \psi ecosystem. The architecture consists of three main layers:
+
+#### 1. PsiCaptureController
+
+The `PsiCaptureController` is the central orchestrator for data capture. It:
+- Manages the \psi pipeline lifecycle (creation, running, and disposal)
+- Handles connection to the remote HoloLens Capture Server using the Rendezvous protocol
+- Coordinates state transitions throughout the capture session
+- Synchronizes clocks between the headset and server using `RemoteClockExporter`
+- Monitors server connectivity via heartbeat messages
+
+The controller follows a finite state machine pattern with states including:
+- `WaitingToStart` - Initial state before connection
+- `ConstructPipeline` - Beginning pipeline construction
+- `CalibrateCameras` - Calibrating depth cameras (if applicable)
+- `ConnectToCaptureServer` - Establishing connection to server
+- `WaitingForCaptureServer` - Awaiting server acknowledgment
+- `Capturing` - Active data capture in progress
+- `StoppingPipeline` - Gracefully shutting down
+
+#### 2. Data Streams
+
+Data streams are modular components that capture specific sensor data and publish it to the \psi pipeline. Each stream:
+- Inherits from either `DataStream<T>` for event-driven data or `PeriodicDataStream<T>` for time-sampled data
+- Manages its own TCP connection to the server via `TcpWriter<T>`
+- Handles data serialization using \psi's interop format serializers
+- Publishes data with precise originating timestamps
+
+The architecture supports two data capture patterns:
+- **Periodic Streams**: Sample data at regular intervals (e.g., IMU, head pose, eye tracking). These use Unity coroutines to maintain consistent sampling rates.
+- **Event-Driven Streams**: Publish data when new samples become available (e.g., audio). These use Unity's `Update()` method to poll and publish data.
+
+#### 3. DefaultPsiCaptureController
+
+The `DefaultPsiCaptureController` is a concrete implementation that demonstrates how to configure and activate specific data streams. It provides:
+- Boolean toggles for enabling/disabling individual streams
+- Automatic port assignment for each stream (starting at port 30000)
+- Depth camera calibration management
+- Integration with Unity's component system for modular stream attachment
+
+**Data Flow:**
+1. User calls `Connect()` on the `PsiCaptureController`
+2. Pipeline is constructed and depth cameras are calibrated (if needed)
+3. Controller establishes connection with the Capture Server via Rendezvous
+4. Each enabled stream is set up with its own TCP endpoint
+5. Streams begin publishing data to their respective endpoints
+6. Server receives, logs, and optionally processes the data
+7. User calls `Disconnect()` to gracefully shut down the pipeline
+
+This architecture ensures extensibility (new streams can be easily added), modularity (streams can be independently enabled/disabled), and maintainability (clear separation of concerns between controller, streams, and \psi pipeline).
 
 ### Supported Data Streams
 
-### Connecting to the Capture Server
+The integration provides out-of-the-box support for a comprehensive set of HoloLens 2 sensor streams. Each stream can be independently enabled or disabled in the `DefaultPsiCaptureController` inspector.
+
+#### IMU Sensors
+
+The HoloLens 2's Inertial Measurement Unit (IMU) provides motion and orientation data through three sensor streams:
+
+- **Accelerometer** (`AccelerometerStream`): Captures linear acceleration in 3D space
+- **Gyroscope** (`GyroscopeStream`): Captures rotational velocity
+- **Magnetometer** (`MagnetometerStream`): Captures magnetic field data for compass functionality
+
+**Data Type:** `Vector3` (x, y, z components)  
+**Sampling Pattern:** Periodic  
+**Default Frequency:** 60 Hz  
+
+#### Head Tracking
+
+- **Head** (`HeadStream`): Captures the 6-DOF pose (position and orientation) of the HoloLens headset in the application's world coordinate system
+
+**Data Type:** `CoordinateSystem` (position + rotation matrix)  
+**Sampling Pattern:** Periodic  
+**Default Frequency:** 45 Hz  
+
+#### Eye Tracking
+
+- **Eyes** (`EyesStream`): Captures eye gaze data including gaze ray origin, direction, and calibration status
+
+**Data Type:** `Eyes` (contains gaze information per eye, combined gaze, and calibration status)  
+**Sampling Pattern:** Periodic  
+**Default Frequency:** 30 Hz 
+**Requirements:** Eye calibration must be completed on the device
+
+#### Hand Tracking
+
+- **Hands** (`HandsStream`): Captures articulated hand tracking data for both hands, including joint positions and orientations for all 26 hand joints per hand
+
+**Data Type:** `Hand[]` (array of hand data with joint poses)  
+**Sampling Pattern:** Periodic  
+**Default Frequency:** 30 Hz
+
+#### Audio
+
+- **Audio** (`AudioStream`): Captures microphone audio data from the HoloLens microphone array
+
+**Data Type:** `AudioBuffer` (16-bit PCM audio at 48 kHz)  
+**Sampling Pattern:** Event-driven (continuous buffering)  
+**Default Frame Size:** 16,384 bytes
+
+#### Video Camera
+
+- **Video** (`VideoStream`): Captures H.264-encoded video frames from the HoloLens RGB camera
+
+**Data Type:** `EncodedImageCameraView` (encoded image with camera intrinsics and extrinsics)  
+**Resolution:** Configurable (typically 1280x720 or 1920x1080)  
+**Sampling Pattern:** Event-driven
+
+#### Depth Cameras
+
+The HoloLens 2 Research Mode provides access to two depth sensing cameras:
+
+- **Long Throw Depth** (`LongThrowDepthStream`): Long-range depth camera optimized for environmental mapping (range: ~0.5m to ~3m)
+- **AHAT Depth** (`AhatDepthStream`): Articulated Hand Tracking depth camera optimized for close-range interaction (range: ~0.2m to ~1m)
+
+**Data Type:** `DepthImageCameraView` (depth image with camera intrinsics and extrinsics)  
+**Resolution:** 
+- Long Throw: 320x288 pixels  
+- AHAT: 512x512 pixels  
+**Sampling Pattern:** Event-driven 
+**Requirements:** Depth camera calibration files must be present (automatically handled during pipeline setup)
+
+#### Stream Configuration
+
+All periodic streams allow configuration of their publishing interval via the Unity Inspector. Lower intervals result in higher data rates but increased computational overhead and network bandwidth usage. The default frequencies are chosen to balance data quality with system performance.
 
 #### Configuring the Endpoint
 
