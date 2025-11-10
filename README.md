@@ -1,12 +1,6 @@
 # psiUnity: A Bridge Between Microsoft [psi](https://www.microsoft.com/en-us/research/project/platform-situated-intelligence/) and [MRTK3](https://learn.microsoft.com/en-us/windows/mixed-reality/mrtk-unity/mrtk3-overview/)
 
-The [Platform for Situated Intelligence (\psi)](https://www.microsoft.com/en-us/research/project/platform-situated-intelligence/) is a cross-platform framework designed to facilitate research on multimodal AI systems by providing infrastructure for processing multimodal sensor data streams and tools for visualizing, synchronizing, and analyzing that data. 
-
----
-
-## Background
-
-\psi includes support for developing mixed reality applications for the HoloLens 2 headset and capturing data streams from its vast array of sensors. However, this existing support is designed for StereoKit applications, which constrains its adoption given that Unity and MRTK—the most popular development stack for HoloLens mixed reality applications—are not currently supported. We have addressed this limitation by enabling Unity-based HoloLens 2 applications to integrate with the broader \psi ecosystem. \psi provides a sample end-to-end [HoloLens Capture](https://github.com/microsoft/psi/tree/master/Sources/MixedReality/HoloLensCapture) pipeline that includes both a HoloLens app to capture and stream the sensor data and a remote server to log these data streams for future analysis. Our integration in particular is based on the [HoloLens Capture App](https://github.com/microsoft/psi/tree/master/Sources/MixedReality/HoloLensCapture/HoloLensCaptureApp).
+We introduce psiUnity, an open-source C# integration that bridges \psi’s .NET libraries with Unity 2022.3 and MRTK3 for HoloLens 2. psiUnity enables bidirectional, real-time streaming of head pose, hand tracking, gaze, IMU, audio, and depth sensor data (AHAT and long-throw) with microsecond-level temporal precision—allowing Unity applications to both consume and produce synchronized multimodal data streams. By embedding \psi’s native serialization, logging, and temporal coordination directly within Unity’s architecture, psiUnity extends \psi beyond its previous StereoKit limitations and empowers the HRI, HCI, and embodied-AI communities to develop reproducible, data-driven XR interactions and experiments within the familiar Unity environment.
 
 ---
 
@@ -17,6 +11,13 @@ This repository contains the following components:
 - [**UnityPackage**](./UnityPackage) - The main source code for the Psi-Unity Integration package.
 - [**SampleProject**](./SampleProject) - A sample Unity project preconfigured for MRTK3, the HoloLens 2 headset, and our sample scene demonstrating how to use the integration.
 - [**psi**](./psi) - A subset of the [\\psi codebase](https://github.com/microsoft/psi) containing modifications to its core libraries that enable it to run within a Unity environment.
+
+
+---
+
+## Background
+
+The [Platform for Situated Intelligence (\psi)](https://www.microsoft.com/en-us/research/project/platform-situated-intelligence/) is a cross-platform framework designed to facilitate research on multimodal AI systems by providing infrastructure for processing multimodal sensor data streams and tools for visualizing, synchronizing, and analyzing that data. \psi includes support for developing mixed reality applications for the HoloLens 2 headset and capturing data streams from its vast array of sensors. However, this existing support is designed for StereoKit applications, which constrains its adoption given that Unity and MRTK—the most popular development stack for HoloLens mixed reality applications—are not currently supported. We have addressed this limitation by enabling Unity-based HoloLens 2 applications to integrate with the broader \psi ecosystem. \psi provides a sample end-to-end [HoloLens Capture](https://github.com/microsoft/psi/tree/master/Sources/MixedReality/HoloLensCapture) pipeline that includes both a HoloLens app to capture and stream the sensor data and a remote server to log these data streams for future analysis. Our integration in particular is based on the [HoloLens Capture App](https://github.com/microsoft/psi/tree/master/Sources/MixedReality/HoloLensCapture/HoloLensCaptureApp).
 
 ---
 
@@ -72,8 +73,8 @@ Since \psi doesn't provide direct support for Unity, there isn't a Unity-native 
 | `Microsoft.Psi.MixedReality` | 0.19.100.1-beta (latest) | ✓ |
 | `Microsoft.Psi.MixedReality.UniversalWindows`* | 0.19.100.1-beta (latest) | ✓ |
 
-> _\* Contains unsupported libaries that need to be manually added and configured_
-> _^ Needs to be replaced with custom modified libraries for Unity support_
+> - _\* Contains unsupported libaries that need to be manually added and configured_.
+> - _^ Needs to be replaced with custom modified libraries for Unity support_.
 
 ---
 
@@ -85,8 +86,7 @@ Some of the packages installed above require manual intervention to prepare them
 
 A few of the packages don't seem to get configured properly and remain in a state where they contains duplicate libraries within its contents, resulting in compilation errors in Unity. To remove the duplicate libraries, simply delete the "runtimes" folder for each of the following packages:
 - `Microsoft.MixedReality.SceneUnderstanding`
-- `Microsoft.VCRTForwarders`
-  - (installed automatically as a dependency)
+- `Microsoft.VCRTForwarders` (installed automatically as a dependency)
 
 ### Adding and Replacing Libraries
 
