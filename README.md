@@ -287,3 +287,23 @@ Please note, dynamically loading the endpoint from a file:
 #### Managing the Data Capture Session
 
 To start and end a data capture session, simply call the `Connect()` and `Disconnect()` methods of the `PsiCaptureController`.
+
+## Citation
+
+If you use psiUnity in your research, please cite our paper:
+
+```bibtex
+@misc{ajikumar2025psiunity,
+      title={psiUnity: A Platform for Multimodal Data-Driven XR}, 
+      author={Akhil Ajikumar and Sahil Mayenkar and Steven Yoo and Sakib Reza and Mohsen Moghaddam},
+      year={2025},
+      eprint={2511.05304},
+      archivePrefix={arXiv},
+      primaryClass={cs.HC},
+      url={https://arxiv.org/abs/2511.05304}
+}
+```
+
+**Paper:** [psiUnity: A Platform for Multimodal Data-Driven XR](https://arxiv.org/abs/2511.05304)  
+**arXiv:** 2511.05304 [cs.HC]  
+**DOI:** [10.48550/arXiv.2511.05304](https://doi.org/10.48550/arXiv.2511.05304)
